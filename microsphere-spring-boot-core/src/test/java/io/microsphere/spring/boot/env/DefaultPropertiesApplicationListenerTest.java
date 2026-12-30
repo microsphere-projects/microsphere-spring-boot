@@ -17,6 +17,7 @@
 
 package io.microsphere.spring.boot.env;
 
+import io.microsphere.spring.boot.util.TestUtils;
 import io.microsphere.spring.test.junit.jupiter.SpringLoggingTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.SpringApplication;
@@ -28,7 +29,6 @@ import org.springframework.core.io.support.ResourcePatternResolver;
 import java.io.IOException;
 import java.net.URLClassLoader;
 
-import static io.microsphere.spring.boot.util.TestUtils.application;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static java.lang.Thread.currentThread;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -83,6 +83,6 @@ class DefaultPropertiesApplicationListenerTest {
 
     private SpringApplication application() {
         ClassLoader classLoader = new URLClassLoader(ofArray(), currentThread().getContextClassLoader());
-        return application(classLoader);
+        return TestUtils.application(classLoader);
     }
 }

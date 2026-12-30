@@ -17,19 +17,18 @@
 package io.microsphere.spring.boot.context.properties;
 
 import io.microsphere.annotation.Nonnull;
+import org.springframework.beans.BeanUtils;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.beans.PropertyDescriptor;
 import java.util.List;
+import java.util.Objects;
 
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.spring.boot.context.properties.util.ConfigurationPropertiesUtils.CONFIGURATION_PROPERTIES_CLASS;
 import static io.microsphere.util.ArrayUtils.arrayToString;
 import static io.microsphere.util.Assert.assertNotNull;
-import static java.util.Objects.equals;
 import static java.util.Objects.hash;
-import static org.springframework.beans.BeanUtils.getPropertyDescriptor;
-import static org.springframework.beans.BeanUtils.getPropertyDescriptors;
 import static org.springframework.util.StringUtils.hasText;
 
 /**
@@ -125,7 +124,7 @@ public class ConfigurationPropertiesBeanInfo {
         this.beanClass = beanClass;
         this.annotation = annotation;
         this.prefix = prefix;
-        this.propertyDescriptors = getPropertyDescriptors(beanClass);
+        this.propertyDescriptors = BeanUtils.getPropertyDescriptors(beanClass);
     }
 
     /**
@@ -203,7 +202,7 @@ public class ConfigurationPropertiesBeanInfo {
      * @return the {@link PropertyDescriptor}, or {@code null} if not found
      */
     public PropertyDescriptor getPropertyDescriptor(String name) {
-        return getPropertyDescriptor(beanClass, name);
+        return BeanUtils.getPropertyDescriptor(beanClass, name);
     }
 
     /**
@@ -230,10 +229,10 @@ public class ConfigurationPropertiesBeanInfo {
 
         ConfigurationPropertiesBeanInfo that = (ConfigurationPropertiesBeanInfo) o;
 
-        if (!equals(beanClass, that.beanClass)) {
+        if (!Objects.equals(beanClass, that.beanClass)) {
             return false;
         }
-        return equals(prefix, that.prefix);
+        return Objects.equals(prefix, that.prefix);
     }
 
     /**
