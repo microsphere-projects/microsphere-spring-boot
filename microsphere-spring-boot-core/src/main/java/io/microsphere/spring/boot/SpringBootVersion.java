@@ -349,7 +349,7 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is greater than the given version using strict comparison (> operator).
+     * Checks if this version is greater than the given version using strict comparison ({@code >} operator).
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -366,7 +366,7 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is greater than the given version using strict comparison (> operator).
+     * Checks if this version is greater than the given version using strict comparison ({@code >} operator).
      * This is an alias for {@link #gt(SpringBootVersion)}.
      *
      * <h4>Example Usage</h4>
@@ -384,7 +384,7 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is greater than or equal to the given version using non-strict comparison (>= operator).
+     * Checks if this version is greater than or equal to the given version using non-strict comparison ({@code >=} operator).
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -402,7 +402,7 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is greater than or equal to the given version using non-strict comparison (>= operator).
+     * Checks if this version is greater than or equal to the given version using non-strict comparison ({@code >=} operator).
      * This is an alias for {@link #ge(SpringBootVersion)}.
      *
      * <h4>Example Usage</h4>
@@ -477,7 +477,7 @@ public enum SpringBootVersion {
      * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion requiredMin = SpringBootVersion.SPRING_BOOT_3_0_0;
-     *   boolean meetsMinimum = SpringBootVersion.CURRENT.le(requiredMin);
+     *   boolean meetsMinimum = requiredMin.isLessOrEqual(SpringBootVersion.CURRENT);
      * }</pre>
      *
      * @param that the version to compare against, not null
@@ -488,7 +488,7 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is equal to the given version using exact comparison (== operator).
+     * Checks if this version is equal to the given version using exact comparison ({@code ==} operator).
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
