@@ -39,7 +39,7 @@ import static org.springframework.boot.context.properties.source.ConfigurationPr
  * A {@link ConfigurationBeanBinder} implementation based on Spring Boot 2's {@link Binder},
  * which binds configuration properties to a given bean using {@link Bindable}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  *     Map<String, Object> properties = new HashMap<>();
  *     properties.put("app.name", "demo");
@@ -62,7 +62,7 @@ public class BindableConfigurationBeanBinder implements ConfigurationBeanBinder 
      * Sets the {@link ConversionService} used during property binding to convert
      * property values to the target types.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   BindableConfigurationBeanBinder binder = new BindableConfigurationBeanBinder();
      *   binder.setConversionService(new DefaultConversionService());
@@ -79,7 +79,7 @@ public class BindableConfigurationBeanBinder implements ConfigurationBeanBinder 
      * Binds the given configuration properties to the specified bean using Spring Boot's
      * {@link Binder}. Unknown and invalid fields can be optionally ignored.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Map<String, Object> properties = new HashMap<>();
      *   properties.put("name", "demo");

@@ -27,7 +27,7 @@ import java.util.Set;
 import static io.microsphere.collection.Sets.ofSet;
 
 /**
- * {@link WebFluxAutoConfiguration} Test with all disalbed components
+ * {@link WebFluxAutoConfiguration} Test with all disabled components
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see WebFluxAutoConfiguration

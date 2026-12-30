@@ -19,9 +19,10 @@ package org.springframework.boot;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationListener;
 import org.springframework.core.env.Environment;
-import org.springframework.util.Assert;
 
 import java.util.function.Supplier;
+
+import static org.springframework.util.Assert.notNull;
 
 /**
  * A simple object registry that is available during startup and {@link Environment}
@@ -129,7 +130,7 @@ public interface BootstrapRegistry {
          * @since 2.4.2
          */
         default InstanceSupplier<T> withScope(Scope scope) {
-            Assert.notNull(scope, "Scope must not be null");
+            notNull(scope, "Scope must not be null");
             InstanceSupplier<T> parent = this;
             return new InstanceSupplier<T>() {
 

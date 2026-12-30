@@ -38,7 +38,7 @@ import static io.microsphere.metadata.ConfigurationPropertyLoader.loadAll;
 /**
  * {@link Endpoint @Endpoint} to expose the configuration properties.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConfigurationMetadata
  * @see ConfigurationProperties
  * @since 1.0.0
@@ -51,7 +51,7 @@ public class ConfigurationPropertiesEndpoint {
     /**
      * Constructs a new {@link ConfigurationPropertiesEndpoint} with the given {@link ConfigurationMetadataRepository}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = new ConfigurationMetadataRepository(reader);
      *   ConfigurationPropertiesEndpoint endpoint = new ConfigurationPropertiesEndpoint(repository);
@@ -67,7 +67,7 @@ public class ConfigurationPropertiesEndpoint {
      * Returns a {@link ConfigurationPropertiesDescriptor} containing all resolved configuration properties,
      * loaded from both service loaders and the {@link ConfigurationMetadataRepository}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesEndpoint endpoint = new ConfigurationPropertiesEndpoint(repository);
      *   ConfigurationPropertiesDescriptor descriptor = endpoint.getConfigurationProperties();
@@ -124,7 +124,7 @@ public class ConfigurationPropertiesEndpoint {
      * Descriptor class that holds a collection of {@link ConfigurationProperty} instances,
      * implementing {@link OperationResponseBody} for actuator endpoint serialization.
      *
-     * <h3>Example Usage</h3>
+     * <h2>Example Usage</h2>
      * <pre>{@code
      *   ConfigurationPropertiesDescriptor descriptor = new ConfigurationPropertiesDescriptor();
      *   descriptor.addConfigurationProperties(propertiesList);
@@ -138,7 +138,7 @@ public class ConfigurationPropertiesEndpoint {
         /**
          * Returns the accumulated list of {@link ConfigurationProperty} instances.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   ConfigurationPropertiesDescriptor descriptor = new ConfigurationPropertiesDescriptor();
          *   List<ConfigurationProperty> properties = descriptor.getConfigurationProperties();
@@ -154,7 +154,7 @@ public class ConfigurationPropertiesEndpoint {
         /**
          * Adds the given list of {@link ConfigurationProperty} instances to this descriptor.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   ConfigurationPropertiesDescriptor descriptor = new ConfigurationPropertiesDescriptor();
          *   descriptor.addConfigurationProperties(loadedProperties);

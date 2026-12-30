@@ -48,7 +48,7 @@ class OnPropertyPrefixCondition extends SpringBootCondition {
      * Evaluates whether properties with the specified prefix exist in the {@link ConfigurableEnvironment}.
      * Returns a match if at least one property name starts with any of the configured prefix values.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This condition is used with @ConditionalOnPropertyPrefix:
      *   @Configuration

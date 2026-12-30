@@ -31,7 +31,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_FILTER_ENABLED_PROPERTY_NAME;
-import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENALBED_PROPERTY_NAME;
+import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENABLED_PROPERTY_NAME;
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_WEBMVC_CONTENT_NEGOTIATION_ENABLED_PROPERTY_NAME;
 import static io.microsphere.spring.webmvc.context.ExclusiveViewResolverApplicationListener.EXCLUSIVE_VIEW_RESOLVER_BEAN_NAME_PROPERTY_NAME;
 
@@ -40,7 +40,6 @@ import static io.microsphere.spring.webmvc.context.ExclusiveViewResolverApplicat
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration
- * @see org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration
  * @since 1.0.0
  */
 @ConditionalOnWebMvcAvailable
@@ -75,7 +74,7 @@ public class WebMvcAutoConfiguration {
         return new ExclusiveViewResolverApplicationListener();
     }
 
-    @ConditionalOnProperty(name = MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENALBED_PROPERTY_NAME, matchIfMissing = true)
+    @ConditionalOnProperty(name = MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENABLED_PROPERTY_NAME, matchIfMissing = true)
     @Import(value = {
             LoggingMethodHandlerInterceptor.class,
             LoggingPageRenderContextHandlerInterceptor.class,

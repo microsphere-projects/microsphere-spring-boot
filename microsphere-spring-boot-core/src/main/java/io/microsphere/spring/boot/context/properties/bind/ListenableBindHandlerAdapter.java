@@ -25,7 +25,7 @@ import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.boot.context.properties.source.ConfigurationPropertyName;
 
 /**
- * Listable {@link BindHandler} Adapter
+ * Listenable {@link BindHandler} Adapter
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ListenableConfigurationPropertiesBindHandlerAdvisor
@@ -41,7 +41,7 @@ public class ListenableBindHandlerAdapter extends AbstractBindHandler {
     /**
      * Constructs a {@link ListenableBindHandlerAdapter} with the default parent {@link BindHandler}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   List<BindListener> listeners = Arrays.asList(myListener);
      *   ListenableBindHandlerAdapter adapter = new ListenableBindHandlerAdapter(listeners);
@@ -56,7 +56,7 @@ public class ListenableBindHandlerAdapter extends AbstractBindHandler {
     /**
      * Constructs a {@link ListenableBindHandlerAdapter} with the specified parent {@link BindHandler}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   List<BindListener> listeners = Arrays.asList(myListener);
      *   BindHandler parent = new AbstractBindHandler() {};
@@ -74,7 +74,7 @@ public class ListenableBindHandlerAdapter extends AbstractBindHandler {
     /**
      * Delegates to the parent handler's {@code onStart} and then notifies all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ListenableBindHandlerAdapter adapter = new ListenableBindHandlerAdapter(listeners);
      *   Bindable<MyBean> target = Bindable.of(MyBean.class);
@@ -96,7 +96,7 @@ public class ListenableBindHandlerAdapter extends AbstractBindHandler {
     /**
      * Delegates to the parent handler's {@code onSuccess} and then notifies all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ListenableBindHandlerAdapter adapter = new ListenableBindHandlerAdapter(listeners);
      *   Object result = adapter.onSuccess(
@@ -119,7 +119,7 @@ public class ListenableBindHandlerAdapter extends AbstractBindHandler {
     /**
      * Delegates to the parent handler's {@code onCreate} and then notifies all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ListenableBindHandlerAdapter adapter = new ListenableBindHandlerAdapter(listeners);
      *   Object created = adapter.onCreate(
@@ -143,7 +143,7 @@ public class ListenableBindHandlerAdapter extends AbstractBindHandler {
      * Delegates to the parent handler's {@code onFailure} and notifies all registered {@link BindListener}s
      * if the parent throws an exception.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ListenableBindHandlerAdapter adapter = new ListenableBindHandlerAdapter(listeners);
      *   try {
@@ -174,7 +174,7 @@ public class ListenableBindHandlerAdapter extends AbstractBindHandler {
     /**
      * Delegates to the parent handler's {@code onFinish} and then notifies all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ListenableBindHandlerAdapter adapter = new ListenableBindHandlerAdapter(listeners);
      *   adapter.onFinish(ConfigurationPropertyName.of("app"), Bindable.of(MyBean.class), context, myBean);

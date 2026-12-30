@@ -61,7 +61,7 @@ public class OriginTrackedConfigurationPropertyInitializer extends ConfigurableA
      * as a bean in the bean factory. This override sets up the {@link PropertySourceLoaders}
      * and registers this initializer for later bean factory lifecycle callbacks.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   OriginTrackedConfigurationPropertyInitializer initializer =
      *       new OriginTrackedConfigurationPropertyInitializer();
@@ -81,7 +81,7 @@ public class OriginTrackedConfigurationPropertyInitializer extends ConfigurableA
      * Callback invoked when the bean factory configuration is frozen. This override
      * triggers the replacement of non-origin-tracked property sources with origin-tracked versions.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Typically invoked by the Spring framework lifecycle:
      *   OriginTrackedConfigurationPropertyInitializer initializer =
@@ -102,7 +102,7 @@ public class OriginTrackedConfigurationPropertyInitializer extends ConfigurableA
      * Iterates over the given {@link MutablePropertySources} and replaces eligible
      * property sources with origin-tracked versions.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurableEnvironment environment = applicationContext.getEnvironment();
      *   MutablePropertySources propertySources = environment.getPropertySources();
@@ -136,7 +136,7 @@ public class OriginTrackedConfigurationPropertyInitializer extends ConfigurableA
      * If the source is a {@link ResourcePropertySource}, it is reloaded with origin tracking;
      * otherwise, its properties are wrapped with {@link OriginTrackedValue}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertySource<?> original = environment.getPropertySources().get("mySource");
      *   PropertySource<?> tracked = initializer.createOriginTrackedPropertySource(original);

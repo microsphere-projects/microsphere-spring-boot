@@ -31,7 +31,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * {@link Conditional @Conditional} that checks whether the Spring Boot Actuator
  * {@link org.springframework.boot.actuate.endpoint.annotation.Endpoint @Endpoint} API is present
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Conditional
  * @see org.springframework.boot.actuate.endpoint.annotation.Endpoint
  * @since 1.0.0

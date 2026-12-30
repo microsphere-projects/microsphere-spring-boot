@@ -35,7 +35,7 @@ public class LoggingOnceMainApplicationPreparedEventListener extends OnceMainApp
      * Constructs a new {@code LoggingOnceMainApplicationPreparedEventListener} with the
      * lowest precedence order.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   LoggingOnceMainApplicationPreparedEventListener listener =
      *       new LoggingOnceMainApplicationPreparedEventListener();
@@ -49,7 +49,7 @@ public class LoggingOnceMainApplicationPreparedEventListener extends OnceMainApp
      * Logs the application-prepared event details for the main application context using
      * {@code SpringApplicationUtils#log}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is invoked by the framework when the ApplicationPreparedEvent fires
      *   // for the main application context:

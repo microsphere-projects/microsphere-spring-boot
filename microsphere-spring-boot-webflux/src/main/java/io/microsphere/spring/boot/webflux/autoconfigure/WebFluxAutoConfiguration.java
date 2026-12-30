@@ -22,17 +22,16 @@ import io.microsphere.spring.webflux.annotation.EnableWebFluxExtension;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 
 /**
- * MicroSphere Spring Boot WebMVC Auto-Configuration
+ * MicroSphere Spring Boot WebFlux Auto-Configuration
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see org.springframework.boot.autoconfigure.web.reactive.WebFluxAutoConfiguration
- * @see org.springframework.boot.webflux.autoconfigure.WebFluxAutoConfiguration
  * @since 1.0.0
  */
 @ConditionalOnWebFluxAvailable
 @AutoConfigureAfter(name = {
         "org.springframework.boot.autoconfigure.web.reactive.WebFluxAutoConfiguration", // Spring Boot API [2.0, 4.0)
-        "org.springframework.boot.webflux.autoconfigure.WebFluxAutoConfiguration"       // Spring Boot APP [4.0,)
+        "org.springframework.boot.webflux.autoconfigure.WebFluxAutoConfiguration"       // Spring Boot API [4.0,)
 })
 @EnableWebFluxExtension(reversedProxyHandlerMapping = true)
 public class WebFluxAutoConfiguration {

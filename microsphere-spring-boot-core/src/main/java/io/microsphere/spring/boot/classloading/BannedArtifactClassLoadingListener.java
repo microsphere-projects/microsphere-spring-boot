@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.classloading;
 
 import io.microsphere.annotation.ConfigurationProperty;
@@ -24,13 +40,13 @@ import static java.lang.Thread.currentThread;
 
 /**
  * {@link ApplicationStartingEvent} {@link ApplicationListener} that bans loading of artifact collision classes.
- * <h3>Example Usage</h3>
- * <h4>Enable artifact banning via system property</h4>
+ * <h2>Example Usage</h2>
+ * <h3>Enable artifact banning via system property</h3>
  * <pre>{@code
  * -Dmicrosphere.spring.boot.banned-artifacts.enabled=true
  * }</pre>
  *
- * <h4>Register listener in Spring Boot application</h4>
+ * <h3>Register listener in Spring Boot application</h3>
  * <pre>{@code
  * SpringApplication app = new SpringApplication(MyApplication.class);
  * app.addListeners(new BannedArtifactClassLoadingListener(app));
@@ -39,7 +55,7 @@ import static java.lang.Thread.currentThread;
  * <p>
  * When enabled, this listener will prevent loading of banned artifacts during application startup.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class BannedArtifactClassLoadingListener extends SpringApplicationRunListenerAdapter implements Ordered {
@@ -64,7 +80,7 @@ public class BannedArtifactClassLoadingListener extends SpringApplicationRunList
      * Construct a new {@link BannedArtifactClassLoadingListener} with the given application and arguments.
      * The listener is set to {@link Ordered#HIGHEST_PRECEDENCE} to execute as early as possible.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringApplication app = new SpringApplication(MyApplication.class);
      *   BannedArtifactClassLoadingListener listener =
@@ -84,7 +100,7 @@ public class BannedArtifactClassLoadingListener extends SpringApplicationRunList
      * {@link #BANNED_ARTIFACTS_ENABLED_PROPERTY_NAME banned-artifacts.enabled} system
      * property is {@code true}, banned artifacts are detected and excluded from class loading.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   System.setProperty("microsphere.spring.boot.banned-artifacts.enabled", "true");
      *   BannedArtifactClassLoadingListener listener =
@@ -116,7 +132,7 @@ public class BannedArtifactClassLoadingListener extends SpringApplicationRunList
      * Check whether the current {@link SpringApplication} has already been processed
      * by this listener, to avoid duplicate artifact banning.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   BannedArtifactClassLoadingListener listener =
      *       new BannedArtifactClassLoadingListener(app, args);

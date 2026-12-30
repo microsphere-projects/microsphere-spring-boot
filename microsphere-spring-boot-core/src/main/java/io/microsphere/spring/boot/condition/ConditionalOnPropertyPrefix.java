@@ -26,10 +26,10 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * {@link Conditional} that checks if the prefix of properties are found in environment..
+ * {@link Conditional} that checks if the prefix of properties are found in environment.
  *
- * <h3>Example Usage</h3>
- * <h4>Single prefix</h4>
+ * <h2>Example Usage</h2>
+ * <h3>Single prefix</h3>
  * <pre>{@code
  * @ConditionalOnPropertyPrefix("myapp.config")
  * public class MyConfig {
@@ -37,7 +37,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * }
  * }</pre>
  *
- * <h4>Multiple prefixes</h4>
+ * <h3>Multiple prefixes</h3>
  * <pre>{@code
  * @ConditionalOnPropertyPrefix( {"feature.alpha", "feature.beta"} )
  * public class FeatureConfig {

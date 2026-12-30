@@ -21,11 +21,13 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.event.ApplicationEventMulticaster;
 import org.springframework.context.event.SimpleApplicationEventMulticaster;
-import org.springframework.util.Assert;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
+
+import static org.springframework.util.Assert.notNull;
+import static org.springframework.util.Assert.state;
 
 /**
  * Default {@link ConfigurableBootstrapContext} implementation.
@@ -52,12 +54,12 @@ public class DefaultBootstrapContext implements ConfigurableBootstrapContext {
     }
 
     private <T> void register(Class<T> type, InstanceSupplier<T> instanceSupplier, boolean replaceExisting) {
-        Assert.notNull(type, "Type must not be null");
-        Assert.notNull(instanceSupplier, "InstanceSupplier must not be null");
+        notNull(type, "Type must not be null");
+        notNull(instanceSupplier, "InstanceSupplier must not be null");
         synchronized (this.instanceSuppliers) {
             boolean alreadyRegistered = this.instanceSuppliers.containsKey(type);
             if (replaceExisting || !alreadyRegistered) {
-                Assert.state(!this.instances.containsKey(type), () -> type.getName() + " has already been created");
+                state(!this.instances.containsKey(type), () -> type.getName() + " has already been created");
                 this.instanceSuppliers.put(type, instanceSupplier);
             }
         }

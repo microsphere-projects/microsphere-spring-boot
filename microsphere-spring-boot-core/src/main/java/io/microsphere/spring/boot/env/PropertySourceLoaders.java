@@ -43,7 +43,7 @@ import static org.springframework.util.StringUtils.hasText;
  * {@link PropertySourceLoader} implementations. It supports all file extensions that are
  * supported by the loaded factories.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a new PropertySourceLoaders instance
  * PropertySourceLoaders loaders = new PropertySourceLoaders();
@@ -59,7 +59,7 @@ import static org.springframework.util.StringUtils.hasText;
  * PropertySource<?> trackedSource = loaders.reloadAsOriginTracked(propertySources.get(0));
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see PropertySourceLoader
  * @since 1.0.0
  */
@@ -74,7 +74,7 @@ public class PropertySourceLoaders implements PropertySourceLoader {
     /**
      * Constructs a new {@link PropertySourceLoaders} using the default class loader.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertySourceLoaders loaders = new PropertySourceLoaders();
      *   String[] extensions = loaders.getFileExtensions();
@@ -87,7 +87,7 @@ public class PropertySourceLoaders implements PropertySourceLoader {
     /**
      * Constructs a new {@link PropertySourceLoaders} using the given class loader.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      *   PropertySourceLoaders loaders = new PropertySourceLoaders(classLoader);
@@ -102,7 +102,7 @@ public class PropertySourceLoaders implements PropertySourceLoader {
     /**
      * Constructs a new {@link PropertySourceLoaders} using the given resource loader.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ResourceLoader resourceLoader = new DefaultResourceLoader();
      *   PropertySourceLoaders loaders = new PropertySourceLoaders(resourceLoader);
@@ -119,7 +119,7 @@ public class PropertySourceLoaders implements PropertySourceLoader {
      * Returns all file extensions supported by the underlying {@link PropertySourceLoader} instances.
      * This override aggregates extensions from all registered loaders.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertySourceLoaders loaders = new PropertySourceLoaders();
      *   String[] extensions = loaders.getFileExtensions();
@@ -143,7 +143,7 @@ public class PropertySourceLoaders implements PropertySourceLoader {
      * {@link PropertySourceLoader} that supports the resource's file extension.
      * This override aggregates results from all matching loaders.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertySourceLoaders loaders = new PropertySourceLoaders();
      *   Resource resource = new ClassPathResource("application.properties");

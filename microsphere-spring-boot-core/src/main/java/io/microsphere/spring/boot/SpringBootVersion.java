@@ -2,19 +2,15 @@
  * Licensed to the Apache Software Foundation (ASF) under one or more
  * contributor license agreements.  See the NOTICE file distributed with
  * this work for additional information regarding copyright ownership.
- * The ASF licenses this file to You under the Apache License,
- Version 2.0
+ * The ASF licenses this file to You under the Apache License, Version 2.0
  * (the "License"); you may not use this file except in compliance with
  * the License.  You may obtain a copy of the License at
  *
  *     http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing,
- software
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
-
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
- either express or implied.
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
@@ -242,7 +238,7 @@ public enum SpringBootVersion {
     /**
      * Creates a new instance of {@link SpringBootVersion} with the resolved version from enumeration name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion current = SpringBootVersion.CURRENT;
      *   System.out.println("Current version: " + current.getVersion());
@@ -255,7 +251,7 @@ public enum SpringBootVersion {
     /**
      * Creates a new instance of {@link SpringBootVersion} with the specified version.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = of("3.0.0");
      *   SpringBootVersion springBootVersion = new SpringBootVersion(v);
@@ -272,7 +268,7 @@ public enum SpringBootVersion {
      * Resolves a version string from the enumeration name by extracting the version part
      * after removing the "SPRING_BOOT_" or "CURRENT" prefix and converting underscores to dots.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v1 = SpringBootVersion.resolveVersion("SPRING_BOOT_3_0_0"); // 3.0.0
      *   Version v2 = SpringBootVersion.resolveVersion("SPRING_BOOT_3_1_2"); // 3.1.2
@@ -289,7 +285,7 @@ public enum SpringBootVersion {
     /**
      * Returns the underlying {@link Version} object representing the Spring Boot version.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion version = SpringBootVersion.SPRING_BOOT_3_0_0;
      *   Version v = version.getVersion();
@@ -307,7 +303,7 @@ public enum SpringBootVersion {
     /**
      * Returns the major version number (e.g., 3 for version 3.0.0).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v = SpringBootVersion.SPRING_BOOT_3_2_1;
      *   int major = v.getMajor(); // returns 3
@@ -325,7 +321,7 @@ public enum SpringBootVersion {
     /**
      * Returns the minor version number (e.g., 2 for version 3.2.1).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v = SpringBootVersion.SPRING_BOOT_3_2_1;
      *   int minor = v.getMinor(); // returns 2
@@ -340,7 +336,7 @@ public enum SpringBootVersion {
     /**
      * Returns the patch/fix version number (e.g., 1 for version 3.2.1).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v = SpringBootVersion.SPRING_BOOT_3_2_1;
      *   int patch = v.getPatch(); // returns 1
@@ -355,7 +351,7 @@ public enum SpringBootVersion {
     /**
      * Checks if this version is greater than the given version using strict comparison (> operator).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v1 = SpringBootVersion.SPRING_BOOT_3_1_0;
      *   SpringBootVersion v2 = SpringBootVersion.SPRING_BOOT_3_0_0;
@@ -373,7 +369,7 @@ public enum SpringBootVersion {
      * Checks if this version is greater than the given version using strict comparison (> operator).
      * This is an alias for {@link #gt(SpringBootVersion)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v1 = SpringBootVersion.SPRING_BOOT_3_2_0;
      *   SpringBootVersion v2 = SpringBootVersion.SPRING_BOOT_3_2_0;
@@ -390,7 +386,7 @@ public enum SpringBootVersion {
     /**
      * Checks if this version is greater than or equal to the given version using non-strict comparison (>= operator).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v1 = SpringBootVersion.SPRING_BOOT_3_1_0;
      *   SpringBootVersion v2 = SpringBootVersion.SPRING_BOOT_3_0_0;
@@ -409,7 +405,7 @@ public enum SpringBootVersion {
      * Checks if this version is greater than or equal to the given version using non-strict comparison (>= operator).
      * This is an alias for {@link #ge(SpringBootVersion)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion current = SpringBootVersion.CURRENT;
      *   boolean supportsNewFeatures = current.isGreaterOrEqual(SpringBootVersion.SPRING_BOOT_3_0_0);
@@ -423,9 +419,9 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is less than the given version using strict comparison (< operator).
+     * Checks if this version is less than the given version using strict comparison ({@code <} operator).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v1 = SpringBootVersion.SPRING_BOOT_3_0_0;
      *   SpringBootVersion v2 = SpringBootVersion.SPRING_BOOT_3_1_0;
@@ -440,10 +436,10 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is less than the given version using strict comparison (< operator).
+     * Checks if this version is less than the given version using strict comparison ({@code <} operator).
      * This is an alias for {@link #lt(SpringBootVersion)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion oldVersion = SpringBootVersion.SPRING_BOOT_3_0_0;
      *   boolean isOld = oldVersion.isLessThan(SpringBootVersion.SPRING_BOOT_3_1_0); // true
@@ -457,9 +453,9 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is less than or equal to the given version using non-strict comparison (<= operator).
+     * Checks if this version is less than or equal to the given version using non-strict comparison ({@code <=} operator).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v1 = SpringBootVersion.SPRING_BOOT_3_0_0;
      *   SpringBootVersion v2 = SpringBootVersion.SPRING_BOOT_3_1_0;
@@ -475,10 +471,10 @@ public enum SpringBootVersion {
     }
 
     /**
-     * Checks if this version is less than or equal to the given version using non-strict comparison (<= operator).
+     * Checks if this version is less than or equal to the given version using non-strict comparison ({@code <=} operator).
      * This is an alias for {@link #le(SpringBootVersion)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion requiredMin = SpringBootVersion.SPRING_BOOT_3_0_0;
      *   boolean meetsMinimum = SpringBootVersion.CURRENT.le(requiredMin);
@@ -494,7 +490,7 @@ public enum SpringBootVersion {
     /**
      * Checks if this version is equal to the given version using exact comparison (== operator).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion v1 = SpringBootVersion.SPRING_BOOT_3_0_0;
      *   SpringBootVersion v2 = SpringBootVersion.SPRING_BOOT_3_0_0;
@@ -511,7 +507,7 @@ public enum SpringBootVersion {
     /**
      * Checks if this version is equal to the given version. This is an alias for {@link #eq(SpringBootVersion)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringBootVersion target = SpringBootVersion.SPRING_BOOT_3_2_0;
      *   boolean matches = SpringBootVersion.SPRING_BOOT_3_2_0.equals(target); // true

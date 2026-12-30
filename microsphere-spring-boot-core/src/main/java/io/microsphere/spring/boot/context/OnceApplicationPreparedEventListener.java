@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.context;
 
 import io.microsphere.logging.Logger;
@@ -19,7 +35,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
  * execute once per application context. It handles the logic of tracking which contexts have
  * already been processed to prevent duplicate execution.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyOnceApplicationPreparedEventListener extends OnceApplicationPreparedEventListener {
  *
@@ -39,7 +55,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
  * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see io.microsphere.spring.context.event.OnceApplicationContextEventListener
  * @since 1.0.0
  **/
@@ -57,7 +73,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * Constructs a new {@code OnceApplicationPreparedEventListener} and initializes
      * the set of processed context ids for the concrete listener class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   public class MyListener extends OnceApplicationPreparedEventListener {
      *       public MyListener() {
@@ -77,7 +93,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * event is skipped. Otherwise, it delegates to
      * {@link #onApplicationEvent(SpringApplication, String[], ConfigurableApplicationContext)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is invoked automatically by the Spring event mechanism:
      *   ApplicationPreparedEvent event = ...;
@@ -121,7 +137,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * Checks whether the application context with the given id has already been processed
      * by this listener.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   if (isProcessed(context.getId())) {
      *       // skip duplicate processing
@@ -139,7 +155,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * Marks the application context with the given id as processed so that subsequent
      * events for the same context are ignored.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   markProcessed(context.getId());
      *   // Future calls to isProcessed(context.getId()) will return true
@@ -158,7 +174,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * Determines whether the given application context should be ignored and not processed
      * by this listener. Subclasses implement this to provide custom filtering logic.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   protected boolean isIgnored(SpringApplication springApplication, String[] args,
@@ -179,7 +195,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * yet been processed and is not ignored. Subclasses implement this to define
      * their one-time initialization logic.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   protected void onApplicationEvent(SpringApplication springApplication, String[] args,
@@ -198,7 +214,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * Sets the order value for this listener, controlling its execution priority among
      * other {@link Ordered} listeners.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   OnceApplicationPreparedEventListener listener = ...;
      *   listener.setOrder(Ordered.HIGHEST_PRECEDENCE);
@@ -214,7 +230,7 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
      * Returns the order value of this listener, as set by {@link #setOrder(int)}.
      * Defaults to {@link Ordered#LOWEST_PRECEDENCE}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   int order = listener.getOrder();
      *   System.out.println("Listener order: " + order);

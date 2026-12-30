@@ -27,7 +27,7 @@ import static org.springframework.core.io.support.ResourcePatternResolver.CLASSP
  * {@link SpringApplication Spring Application} {@link DefaultPropertiesPostProcessor} to load the properties resources
  * being located in the {@link #DEFAULT_PROPERTIES_RESOURCES_PATTERN "classpath*:/META-INF/config/default/*.*"}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see SpringApplication#setDefaultProperties(Properties)
  * @since 1.0.0
  */
@@ -43,7 +43,7 @@ public class SpringApplicationDefaultPropertiesPostProcessor implements DefaultP
      * {@link #DEFAULT_PROPERTIES_RESOURCES_PATTERN} wildcard pattern for loading all
      * property source resources from {@code /META-INF/config/default/}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringApplicationDefaultPropertiesPostProcessor processor =
      *       new SpringApplicationDefaultPropertiesPostProcessor();
