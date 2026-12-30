@@ -38,7 +38,7 @@ import static org.springframework.boot.configurationprocessor.metadata.ItemMetad
 /**
  * The Repository for {@link ConfigurationMetadata}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConfigurationMetadata
  * @see ConfigurationMetadataReader
  * @since 1.0.0
@@ -57,7 +57,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
      * Constructs a new {@link ConfigurationMetadataRepository} backed by the given
      * {@link ConfigurationMetadataReader}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataReader reader = new ConfigurationMetadataReader();
      *   ConfigurationMetadataRepository repository = new ConfigurationMetadataRepository(reader);
@@ -72,7 +72,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns the set of all configuration property group names.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   Set<String> groupNames = repository.getPropertyGroups();
@@ -89,7 +89,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns the set of all configuration property names.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   Set<String> propertyNames = repository.getPropertyNames();
@@ -106,7 +106,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns all configuration metadata group items.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   Collection<ItemMetadata> groups = repository.getGroups();
@@ -123,7 +123,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns all configuration metadata property items.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   Collection<ItemMetadata> properties = repository.getProperties();
@@ -140,7 +140,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns the configuration metadata group item for the given name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   ItemMetadata group = repository.getGroup("spring.datasource");
@@ -160,7 +160,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns the configuration metadata property item for the given name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   ItemMetadata property = repository.getProperty("server.port");
@@ -180,7 +180,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns the list of {@link ItemHint} instances associated with the given property name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   List<ItemHint> hints = repository.getHints("spring.profiles.active");
@@ -198,7 +198,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
     /**
      * Returns the underlying {@link ConfigurationMetadataReader} used to read configuration metadata.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository = // obtain instance
      *   ConfigurationMetadataReader reader = repository.getConfigurationMetadataReader();
@@ -217,7 +217,7 @@ public class ConfigurationMetadataRepository implements CommandLineRunner {
      * for groups, properties, and hints. This override is invoked automatically as a
      * {@link CommandLineRunner} callback after application startup.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataRepository repository =
      *       new ConfigurationMetadataRepository(metadataReader);

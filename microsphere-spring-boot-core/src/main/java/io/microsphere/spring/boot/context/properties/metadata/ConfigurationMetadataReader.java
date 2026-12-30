@@ -32,7 +32,7 @@ import static org.springframework.core.io.support.ResourcePatternResolver.CLASSP
 
 /**
  * {@link ConfigurationMetadata} Reader
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * ConfigurationMetadataReader reader = new ConfigurationMetadataReader();
  * reader.setResourceLoader(resourceLoader); // Optional, will use default if not set
@@ -56,7 +56,7 @@ public class ConfigurationMetadataReader implements ResourceLoaderAware {
      * Reads and merges all Spring Boot configuration metadata from classpath resources,
      * including both standard and additional metadata files.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataReader reader = new ConfigurationMetadataReader();
      *   ConfigurationMetadata metadata = reader.read();
@@ -98,7 +98,7 @@ public class ConfigurationMetadataReader implements ResourceLoaderAware {
      * If the provided loader is a {@link ResourcePatternResolver}, it is used directly;
      * otherwise it is wrapped in a {@link PathMatchingResourcePatternResolver}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataReader reader = new ConfigurationMetadataReader();
      *   reader.setResourceLoader(applicationContext);
@@ -120,7 +120,7 @@ public class ConfigurationMetadataReader implements ResourceLoaderAware {
      * If none has been set via {@link #setResourceLoader(ResourceLoader)}, a default
      * {@link PathMatchingResourcePatternResolver} is created and returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationMetadataReader reader = new ConfigurationMetadataReader();
      *   ResourcePatternResolver resolver = reader.getResourcePatternResolver();

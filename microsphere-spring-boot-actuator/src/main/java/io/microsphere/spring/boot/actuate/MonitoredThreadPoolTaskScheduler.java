@@ -34,7 +34,7 @@ import static io.micrometer.core.instrument.binder.jvm.ExecutorServiceMetrics.mo
 /**
  * {@link ThreadPoolTaskScheduler} with {@link ExecutorServiceMetrics} features
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ThreadPoolTaskScheduler
  * @see ExecutorServiceMetrics
  * @see io.micrometer.core.instrument.internal.TimedScheduledExecutorService
@@ -52,7 +52,7 @@ public class MonitoredThreadPoolTaskScheduler extends ThreadPoolTaskScheduler im
      * Constructs a new {@link MonitoredThreadPoolTaskScheduler} instance, delegating to the
      * parent {@link ThreadPoolTaskScheduler} constructor.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   MonitoredThreadPoolTaskScheduler scheduler = new MonitoredThreadPoolTaskScheduler();
      *   scheduler.setPoolSize(2);
@@ -67,7 +67,7 @@ public class MonitoredThreadPoolTaskScheduler extends ThreadPoolTaskScheduler im
      * Creates the underlying {@link ScheduledExecutorService} and wraps it in a
      * {@link DelegatingScheduledExecutorService} for later monitoring instrumentation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Invoked internally during initialize(); not called directly.
      *   // The created executor is wrapped with monitoring support.
@@ -88,7 +88,7 @@ public class MonitoredThreadPoolTaskScheduler extends ThreadPoolTaskScheduler im
     /**
      * Returns the delegating {@link ScheduledExecutorService} that provides monitoring capabilities.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   MonitoredThreadPoolTaskScheduler scheduler = new MonitoredThreadPoolTaskScheduler();
      *   scheduler.initialize();
@@ -107,7 +107,7 @@ public class MonitoredThreadPoolTaskScheduler extends ThreadPoolTaskScheduler im
      * Initializes the {@link ExecutorServiceMetrics} monitoring by obtaining the {@link MeterRegistry}
      * from the {@link ApplicationContext} and wrapping the underlying executor.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Called automatically by Spring after all singletons are instantiated.
      *   // Registers the scheduled executor with the MeterRegistry for metrics collection.
@@ -123,7 +123,7 @@ public class MonitoredThreadPoolTaskScheduler extends ThreadPoolTaskScheduler im
     /**
      * Stores the bean name for use as the metrics identifier and delegates to the parent implementation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Called automatically by the Spring container during bean initialization.
      *   scheduler.setBeanName("actuatorTaskScheduler");
@@ -140,7 +140,7 @@ public class MonitoredThreadPoolTaskScheduler extends ThreadPoolTaskScheduler im
     /**
      * Stores the {@link ApplicationContext} reference for later retrieval of the {@link MeterRegistry}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Called automatically by the Spring container.
      *   scheduler.setApplicationContext(applicationContext);

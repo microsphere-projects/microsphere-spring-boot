@@ -33,7 +33,7 @@ import static io.microsphere.spring.beans.BeanUtils.getSortedBeans;
 /**
  * {@link ConfigurationPropertiesBindHandlerAdvisor} supports the chaining of the {@link BindListener BindListeners' beans}
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * @Component
  * public class MyBindListener implements BindListener {
@@ -80,7 +80,7 @@ public class ListenableConfigurationPropertiesBindHandlerAdvisor implements Conf
      * Applies this advisor by wrapping the given {@link BindHandler} with a
      * {@link ListenableBindHandlerAdapter} that delegates to all discovered {@link BindListener} beans.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ListenableConfigurationPropertiesBindHandlerAdvisor advisor =
      *       new ListenableConfigurationPropertiesBindHandlerAdvisor();
@@ -100,7 +100,7 @@ public class ListenableConfigurationPropertiesBindHandlerAdvisor implements Conf
     /**
      * Sets the {@link BeanFactory} used to discover {@link BindListener} beans.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ListenableConfigurationPropertiesBindHandlerAdvisor advisor =
      *       new ListenableConfigurationPropertiesBindHandlerAdvisor();

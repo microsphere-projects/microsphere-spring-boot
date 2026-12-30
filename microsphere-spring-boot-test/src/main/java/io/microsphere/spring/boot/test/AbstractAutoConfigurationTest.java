@@ -32,6 +32,7 @@ import java.util.Set;
 
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.reflect.ConstructorUtils.newInstance;
+import static io.microsphere.spring.core.annotation.GenericAnnotationAttributes.of;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.ArrayUtils.EMPTY_CLASS_ARRAY;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -89,7 +90,7 @@ public abstract class AbstractAutoConfigurationTest<A, R extends AbstractApplica
         Class<?> type = getClass();
         SpringBootTest springBootTest = type.getAnnotation(SPRING_BOOT_TEST_CLASS);
         assertNotNull(springBootTest, "The @SpringBootTest must not be annotated on " + type);
-        this.springBootTestAttributes = GenericAnnotationAttributes.of(springBootTest);
+        this.springBootTestAttributes = of(springBootTest);
         this.isWebApplication = !NONE.equals(springBootTestAttributes.get("webEnvironment"));
         this.abstractAutoConfigurationTestType = forClass(getClass()).as(AbstractAutoConfigurationTest.class);
         this.autoConfigurationClass = (Class<A>) abstractAutoConfigurationTestType.resolveGeneric(0);

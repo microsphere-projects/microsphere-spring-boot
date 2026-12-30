@@ -37,7 +37,7 @@ public class LoggingOnceApplicationPreparedEventListener extends OnceApplication
      * Constructs a new {@code LoggingOnceApplicationPreparedEventListener} with the
      * lowest precedence order.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   LoggingOnceApplicationPreparedEventListener listener =
      *       new LoggingOnceApplicationPreparedEventListener();
@@ -51,7 +51,7 @@ public class LoggingOnceApplicationPreparedEventListener extends OnceApplication
      * Logs the application-prepared event details for the given context using
      * {@code SpringApplicationUtils#log}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is invoked by the framework when the ApplicationPreparedEvent fires:
      *   listener.onApplicationEvent(springApplication, args, context);
@@ -71,7 +71,7 @@ public class LoggingOnceApplicationPreparedEventListener extends OnceApplication
      * logging level. Returns {@code true} when the logging level equals the default
      * (effectively disabling logging output).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean ignored = listener.isIgnored(springApplication, args, context);
      *   // returns true when the logging level is at the default level

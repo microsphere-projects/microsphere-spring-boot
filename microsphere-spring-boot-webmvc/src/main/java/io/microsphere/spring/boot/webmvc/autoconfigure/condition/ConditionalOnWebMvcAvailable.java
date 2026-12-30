@@ -25,7 +25,7 @@ import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
-import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_ENALBED_PROPERTY_NAME;
+import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_ENABLED_PROPERTY_NAME;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
@@ -49,8 +49,8 @@ import static org.springframework.boot.autoconfigure.condition.ConditionalOnWebA
         "org.springframework.web.method.HandlerMethod",                        // Spring Web API
         "org.springframework.web.servlet.DispatcherServlet",                   // Spring Web MVC API
         "io.microsphere.spring.web.method.support.HandlerMethodInterceptor",   // Microsphere Spring Web API
-        "io.microsphere.spring.webmvc.annotation.EnableWebMvcExtension"        // Microsphere Spring Web MVC API
+        "io.microsphere.spring.webmvc.annotation.EnableWebMvcExtension"       // Microsphere Spring Web MVC API
 })
-@ConditionalOnProperty(name = MICROSPHERE_SPRING_BOOT_WEBMVC_ENALBED_PROPERTY_NAME, matchIfMissing = true)
+@ConditionalOnProperty(name = MICROSPHERE_SPRING_BOOT_WEBMVC_ENABLED_PROPERTY_NAME, matchIfMissing = true)
 public @interface ConditionalOnWebMvcAvailable {
 }

@@ -42,7 +42,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Construct a new {@link LoggingSpringApplicationRunListener}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Typically instantiated by Spring Boot via spring.factories
      *   // io.microsphere.spring.boot.listener.LoggingSpringApplicationRunListener
@@ -60,7 +60,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs the starting phase of the application with the given bootstrap context.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot during the starting phase.
      *   // It logs: "starting... : {bootstrapContext}"
@@ -77,7 +77,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs the starting phase of the application (legacy callback without bootstrap context).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot during the starting phase.
      *   // It logs: "starting..."
@@ -92,7 +92,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs that the {@link ConfigurableEnvironment} has been prepared.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot after environment preparation.
      *   // It logs: "environmentPrepared : {environment}"
@@ -110,7 +110,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs that the {@link ConfigurableApplicationContext} has been prepared.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot after context preparation.
      *   // It logs: "contextPrepared : {context}"
@@ -128,7 +128,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs that the {@link ConfigurableApplicationContext} has been loaded with bean definitions.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot after context loading.
      *   // It logs: "contextLoaded : {context}"
@@ -145,7 +145,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs that the application context has been started.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot after the context is started.
      *   // It logs: "started : {context}"
@@ -163,7 +163,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs that the application is fully running.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot when the application is running.
      *   // It logs: "running : {context}"
@@ -180,7 +180,7 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     /**
      * Logs that the application has failed to start with the given exception.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot when the application fails.
      *   // It logs: "failed : {exception}"

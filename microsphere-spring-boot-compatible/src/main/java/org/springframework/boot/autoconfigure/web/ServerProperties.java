@@ -19,7 +19,6 @@ package org.springframework.boot.autoconfigure.web;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.NestedConfigurationProperty;
 import org.springframework.boot.convert.DurationUnit;
-import org.springframework.util.StringUtils;
 import org.springframework.util.unit.DataSize;
 
 import java.io.File;
@@ -32,6 +31,16 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.time.Duration.ofMinutes;
+import static java.time.Duration.ofSeconds;
+import static java.time.temporal.ChronoUnit.SECONDS;
+import static org.springframework.util.StringUtils.hasLength;
+import static org.springframework.util.StringUtils.hasText;
+import static org.springframework.util.unit.DataSize.ofBytes;
+import static org.springframework.util.unit.DataSize.ofKilobytes;
+import static org.springframework.util.unit.DataSize.ofMegabytes;
 
 /**
  * {@link ConfigurationProperties @ConfigurationProperties} for a web server (e.g. port
@@ -90,7 +99,7 @@ public class ServerProperties {
      * Tomcat applies the limit to the combined size of the request line and all of the
      * header names and values in the request.
      */
-    private DataSize maxHttpRequestHeaderSize = DataSize.ofKilobytes(8);
+    private DataSize maxHttpRequestHeaderSize = ofKilobytes(8);
 
     private final Servlet servlet = new Servlet();
 
@@ -177,10 +186,10 @@ public class ServerProperties {
 
         private String cleanContextPath(String contextPath) {
             String candidate = null;
-            if (StringUtils.hasLength(contextPath)) {
+            if (hasLength(contextPath)) {
                 candidate = contextPath.strip();
             }
-            if (StringUtils.hasText(candidate) && candidate.endsWith("/")) {
+            if (hasText(candidate) && candidate.endsWith("/")) {
                 return candidate.substring(0, candidate.length() - 1);
             }
             return candidate;
@@ -225,8 +234,8 @@ public class ServerProperties {
              * Session timeout. If a duration suffix is not specified, seconds will be
              * used.
              */
-            @DurationUnit(ChronoUnit.SECONDS)
-            private Duration timeout = Duration.ofMinutes(30);
+            @DurationUnit(SECONDS)
+            private Duration timeout = ofMinutes(30);
 
             /**
              * Maximum number of sessions that can be stored.
@@ -277,20 +286,20 @@ public class ServerProperties {
          * Delay between the invocation of backgroundProcess methods. If a duration suffix
          * is not specified, seconds will be used.
          */
-        @DurationUnit(ChronoUnit.SECONDS)
-        private Duration backgroundProcessorDelay = Duration.ofSeconds(10);
+        @DurationUnit(SECONDS)
+        private Duration backgroundProcessorDelay = ofSeconds(10);
 
         /**
          * Maximum size of the form content in any HTTP post request.
          */
-        private DataSize maxHttpFormPostSize = DataSize.ofMegabytes(2);
+        private DataSize maxHttpFormPostSize = ofMegabytes(2);
 
         /**
          * Maximum per-part header size permitted in a multipart/form-data request.
          * Requests that exceed this limit will be rejected. A value of less than 0 means
          * no limit.
          */
-        private DataSize maxPartHeaderSize = DataSize.ofBytes(512);
+        private DataSize maxPartHeaderSize = ofBytes(512);
 
         /**
          * Maximum total number of parts permitted in a multipart/form-data request.
@@ -302,7 +311,7 @@ public class ServerProperties {
         /**
          * Maximum amount of request body to swallow.
          */
-        private DataSize maxSwallowSize = DataSize.ofMegabytes(2);
+        private DataSize maxSwallowSize = ofMegabytes(2);
 
         /**
          * Whether requests to the context root should be redirected by appending a / to
@@ -320,7 +329,7 @@ public class ServerProperties {
         /**
          * Character encoding to use to decode the URI.
          */
-        private Charset uriEncoding = StandardCharsets.UTF_8;
+        private Charset uriEncoding = UTF_8;
 
         /**
          * Maximum number of connections that the server accepts and processes at any
@@ -398,7 +407,7 @@ public class ServerProperties {
         /**
          * Maximum size of the HTTP response header.
          */
-        private DataSize maxHttpResponseHeaderSize = DataSize.ofKilobytes(8);
+        private DataSize maxHttpResponseHeaderSize = ofKilobytes(8);
 
         /**
          * Maximum number of parameters (GET plus POST) that will be automatically parsed
@@ -897,7 +906,7 @@ public class ServerProperties {
             /**
              * Time-to-live of the static resource cache.
              */
-            private Duration cacheTtl = Duration.ofSeconds(5);
+            private Duration cacheTtl = ofSeconds(5);
 
             public boolean isAllowCaching() {
                 return this.allowCaching;

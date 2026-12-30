@@ -45,6 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.context.properties.bind.Bindable.of;
+import static org.springframework.boot.context.properties.source.ConfigurationPropertyName.of;
 import static org.springframework.core.ResolvableType.forClass;
 
 /**
@@ -75,7 +76,7 @@ class BindUtilsTest {
         ServerProperties serverProperties = bind(this.environment, propertyNamePrefix, ServerProperties.class, new BindListener() {
             @Override
             public void onSuccess(ConfigurationPropertyName name, Bindable<?> target, BindContext context, Object result) {
-                if (name.equals(ConfigurationPropertyName.of(propertyNamePrefix))) {
+                if (name.equals(of(propertyNamePrefix))) {
                     assertFalse(isConfigurationPropertiesBean(target, context));
                     assertTrue(isConfigurationPropertiesBean(bindable, context));
                     assertFalse(isBoundProperty(context));

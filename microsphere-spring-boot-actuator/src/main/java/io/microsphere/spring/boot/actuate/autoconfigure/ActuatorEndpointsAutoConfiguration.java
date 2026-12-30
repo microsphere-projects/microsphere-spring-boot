@@ -36,7 +36,7 @@ import org.springframework.context.annotation.Import;
 /**
  * Actuator {@link Endpoint @Endpoint} Auto-Configuration class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Endpoint
  * @since 1.0.0
  */
@@ -49,7 +49,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
     /**
      * Creates an {@link ArtifactsEndpoint} bean using the current class loader.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Auto-configured as a Spring bean; access via actuator endpoint "/actuator/artifacts".
      * }</pre>
@@ -66,7 +66,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
     /**
      * Creates a {@link WebEndpoints} bean that aggregates all web endpoint read operations.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Auto-configured as a Spring bean; access via actuator endpoint "/actuator/webEndpoints".
      * }</pre>
@@ -86,7 +86,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
      * Configuration class that registers configuration-processor-related beans when the
      * Spring Boot Configuration Processor is present on the classpath.
      *
-     * <h3>Example Usage</h3>
+     * <h2>Example Usage</h2>
      * <pre>{@code
      *   // Automatically imported by ActuatorEndpointsAutoConfiguration when
      *   // spring-boot-configuration-processor is on the classpath.
@@ -98,7 +98,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
         /**
          * Creates a {@link ConfigurationMetadataReader} bean for reading configuration metadata.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   // Auto-configured; typically injected into ConfigurationMetadataRepository.
          *   ConfigurationMetadataReader reader = configurationMetadataReader();
@@ -115,7 +115,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
         /**
          * Creates a {@link ConfigurationMetadataRepository} bean backed by the given reader.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   // Auto-configured; provides metadata for configuration endpoints.
          *   ConfigurationMetadataRepository repo = configurationMetadataRepository(reader);
@@ -133,7 +133,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
         /**
          * Creates a {@link ConfigurationMetadataEndpoint} bean exposing metadata at an actuator endpoint.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   // Auto-configured; access via actuator endpoint "/actuator/configMetadata".
          * }</pre>
@@ -152,7 +152,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
          * Creates a {@link ConfigurationPropertiesEndpoint} bean exposing configuration properties
          * at an actuator endpoint.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   // Auto-configured; access via actuator endpoint "/actuator/configProperties".
          * }</pre>
@@ -171,7 +171,7 @@ public class ActuatorEndpointsAutoConfiguration implements BeanClassLoaderAware 
     /**
      * Stores the bean {@link ClassLoader} for use when creating class-loader-aware endpoint beans.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Called automatically by the Spring container.
      *   config.setBeanClassLoader(Thread.currentThread().getContextClassLoader());

@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.autoconfigure;
 
 import io.microsphere.annotation.ConfigurationProperty;
@@ -30,8 +46,8 @@ import static org.springframework.util.StringUtils.hasText;
 /**
  * Configurable {@link AutoConfigurationImportFilter} for excluding specific Spring Boot auto-configuration classes.
  *
- * <h3>Example Usage</h3>
- * <h4>Exclude auto-configuration classes via property</h4>
+ * <h2>Example Usage</h2>
+ * <h3>Exclude auto-configuration classes via property</h3>
  * <pre>{@code
  * microsphere.autoconfigure.exclude=com.example.FooAutoConfiguration,com.example.BarAutoConfiguration
  * }</pre>
@@ -41,13 +57,13 @@ import static org.springframework.util.StringUtils.hasText;
  * microsphere.autoconfigure.exclude[1]=com.example.BarAutoConfiguration
  * }</pre>
  *
- * <h4>Programmatically exclude classes</h4>
+ * <h3>Programmatically exclude classes</h3>
  * <pre>{@code
  * ConfigurableAutoConfigurationImportFilter.addExcludedAutoConfigurationClass(environment, "com.example.FooAutoConfiguration");
  * ConfigurableAutoConfigurationImportFilter.addExcludedAutoConfigurationClasses(environment, "com.example.BarAutoConfiguration", "com.example.BazAutoConfiguration");
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ConfigurableAutoConfigurationImportFilter implements AutoConfigurationImportFilter, EnvironmentAware, Ordered {
@@ -65,7 +81,7 @@ public class ConfigurableAutoConfigurationImportFilter implements AutoConfigurat
      * Filters the given auto-configuration classes, returning an array of booleans indicating
      * which classes should be imported ({@code true}) and which are excluded ({@code false}).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   String[] candidates = {"com.example.FooAutoConfiguration", "com.example.BarAutoConfiguration"};
      *   boolean[] results = filter.match(candidates, metadata);
@@ -91,7 +107,7 @@ public class ConfigurableAutoConfigurationImportFilter implements AutoConfigurat
      * Sets the {@link Environment} and resolves the set of excluded auto-configuration
      * class names from the configured properties.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurableAutoConfigurationImportFilter filter =
      *       new ConfigurableAutoConfigurationImportFilter();
@@ -109,7 +125,7 @@ public class ConfigurableAutoConfigurationImportFilter implements AutoConfigurat
      * Retrieves the complete set of excluded auto-configuration class names from the
      * given {@link Environment}, combining property source values and {@link Binder} results.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Set<String> excluded =
      *       ConfigurableAutoConfigurationImportFilter.getExcludedAutoConfigurationClasses(environment);
@@ -214,7 +230,7 @@ public class ConfigurableAutoConfigurationImportFilter implements AutoConfigurat
         /**
          * Adds the given auto-configuration class names to the exclusion set.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   ExcludedAutoConfigurationClassPropertySource source =
          *       ExcludedAutoConfigurationClassPropertySource.get(environment);
@@ -245,7 +261,7 @@ public class ConfigurableAutoConfigurationImportFilter implements AutoConfigurat
     /**
      * Checks whether the given auto-configuration class name is in the exclusion set.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurableAutoConfigurationImportFilter filter = new ConfigurableAutoConfigurationImportFilter();
      *   filter.setEnvironment(environment);
@@ -263,7 +279,7 @@ public class ConfigurableAutoConfigurationImportFilter implements AutoConfigurat
      * Returns the order of this filter. Uses {@link Ordered#HIGHEST_PRECEDENCE} + 99 to
      * ensure it runs early in the auto-configuration import filtering chain.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   int order = filter.getOrder();
      *   // returns Ordered.HIGHEST_PRECEDENCE + 99

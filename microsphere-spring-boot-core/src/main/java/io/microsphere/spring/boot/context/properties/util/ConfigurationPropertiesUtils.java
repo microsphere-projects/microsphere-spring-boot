@@ -39,7 +39,7 @@ public abstract class ConfigurationPropertiesUtils {
     /**
      * Find an annotation of {@link ConfigurationProperties} from the specified {@link Bindable}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @ConfigurationProperties(prefix = "app.config")
      * public class AppConfig {
@@ -52,7 +52,7 @@ public abstract class ConfigurationPropertiesUtils {
      * // props will contain the annotation with prefix "app.config"
      * }</pre>
      *
-     * <h4>Another example with nested properties</h4>
+     * <h5>Another example with nested properties</h5>
      * <pre>{@code
      * public class ParentConfig {
      *     @ConfigurationProperties(prefix = "parent.child")

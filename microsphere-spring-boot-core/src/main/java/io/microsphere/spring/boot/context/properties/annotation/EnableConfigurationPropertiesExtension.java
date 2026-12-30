@@ -51,7 +51,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  *     <li>Flexible bean source configuration for discovering extension components</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * @Configuration
  * @EnableConfigurationPropertiesExtension(

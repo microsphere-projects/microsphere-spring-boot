@@ -35,7 +35,7 @@ class BindListeners implements BindListener {
     /**
      * Constructs a composite {@link BindListener} that delegates to all provided listeners.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   List<BindListener> listeners = Arrays.asList(listener1, listener2);
      *   BindListeners composite = new BindListeners(listeners);
@@ -50,7 +50,7 @@ class BindListeners implements BindListener {
     /**
      * Delegates the {@code onStart} event to all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   BindListeners listeners = new BindListeners(Arrays.asList(listener1, listener2));
      *   listeners.onStart(ConfigurationPropertyName.of("app"), Bindable.of(MyBean.class), context);
@@ -68,7 +68,7 @@ class BindListeners implements BindListener {
     /**
      * Delegates the {@code onSuccess} event to all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   BindListeners listeners = new BindListeners(Arrays.asList(listener1, listener2));
      *   listeners.onSuccess(ConfigurationPropertyName.of("app.name"),
@@ -88,7 +88,7 @@ class BindListeners implements BindListener {
     /**
      * Delegates the {@code onCreate} event to all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   BindListeners listeners = new BindListeners(Arrays.asList(listener1, listener2));
      *   listeners.onCreate(ConfigurationPropertyName.of("app"),
@@ -108,7 +108,7 @@ class BindListeners implements BindListener {
     /**
      * Delegates the {@code onFailure} event to all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   BindListeners listeners = new BindListeners(Arrays.asList(listener1, listener2));
      *   listeners.onFailure(ConfigurationPropertyName.of("app.name"),
@@ -128,7 +128,7 @@ class BindListeners implements BindListener {
     /**
      * Delegates the {@code onFinish} event to all registered {@link BindListener}s.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   BindListeners listeners = new BindListeners(Arrays.asList(listener1, listener2));
      *   listeners.onFinish(ConfigurationPropertyName.of("app"),

@@ -23,7 +23,6 @@ import io.microsphere.spring.boot.context.properties.bind.ConfigurationPropertie
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.BindContext;
 import org.springframework.boot.context.properties.bind.Bindable;
-import org.springframework.boot.context.properties.bind.DataObjectPropertyName;
 import org.springframework.boot.context.properties.source.ConfigurationProperty;
 import org.springframework.boot.context.properties.source.ConfigurationPropertyName;
 
@@ -37,6 +36,7 @@ import static io.microsphere.reflect.FieldUtils.getFieldValue;
 import static io.microsphere.reflect.FieldUtils.setFieldValue;
 import static io.microsphere.util.ClassLoaderUtils.loadClass;
 import static io.microsphere.util.StringUtils.substringBeforeLast;
+import static org.springframework.boot.context.properties.bind.DataObjectPropertyName.toDashedForm;
 import static org.springframework.core.ResolvableType.NONE;
 import static org.springframework.util.ReflectionUtils.doWithFields;
 
@@ -66,7 +66,7 @@ public abstract class ConfigurationPropertyUtils {
     /**
      * Get the prefix of the specified {@link ConfigurationPropertyName}
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ConfigurationPropertyName name = ConfigurationPropertyName.of("server.port");
      * BindContext context = ...; // assume depth = 0
@@ -132,7 +132,7 @@ public abstract class ConfigurationPropertyUtils {
     /**
      * Return the specified Java Bean property name in dashed form.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String result1 = toDashedForm("userName");     // returns "user-name"
      * String result2 = toDashedForm("firstName");    // returns "first-name"
@@ -147,7 +147,7 @@ public abstract class ConfigurationPropertyUtils {
      */
     @Nonnull
     public static String toDashedForm(String name) {
-        return DataObjectPropertyName.toDashedForm(name);
+        return toDashedForm(name);
     }
 
     /**

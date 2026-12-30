@@ -27,7 +27,7 @@ import static io.microsphere.spring.webmvc.constants.PropertyConstants.MICROSPHE
 /**
  * The Property constants for Microsphere Spring Boot Web MVC
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface PropertyConstants {
@@ -65,7 +65,7 @@ public interface PropertyConstants {
             defaultValue = DEFAULT_MICROSPHERE_SPRING_BOOT_WEBMVC_ENABLED,
             source = APPLICATION_SOURCE
     )
-    String MICROSPHERE_SPRING_BOOT_WEBMVC_ENALBED_PROPERTY_NAME = MICROSPHERE_SPRING_BOOT_WEBMVC_PROPERTY_NAME_PREFIX + ENABLED_PROPERTY_NAME;
+    String MICROSPHERE_SPRING_BOOT_WEBMVC_ENABLED_PROPERTY_NAME = MICROSPHERE_SPRING_BOOT_WEBMVC_PROPERTY_NAME_PREFIX + ENABLED_PROPERTY_NAME;
 
     /**
      * The property name prefix of Microsphere Spring Boot Web MVC Filter : "microsphere.spring.boot.webmvc.filter."
@@ -112,5 +112,5 @@ public interface PropertyConstants {
             defaultValue = DEFAULT_MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENABLED,
             source = APPLICATION_SOURCE
     )
-    String MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENALBED_PROPERTY_NAME = LOGGING_PROPERTY_NAME_PREFIX + ENABLED_PROPERTY_NAME;
+    String MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENABLED_PROPERTY_NAME = LOGGING_PROPERTY_NAME_PREFIX + ENABLED_PROPERTY_NAME;
 }
