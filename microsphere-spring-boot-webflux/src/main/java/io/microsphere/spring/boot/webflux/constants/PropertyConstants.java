@@ -23,9 +23,9 @@ import static io.microsphere.constants.PropertyConstants.ENABLED_PROPERTY_NAME;
 import static io.microsphere.spring.boot.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_PROPERTY_NAME_PREFIX;
 
 /**
- * The Property constants for Microsphere Spring Boot Web MVC
+ * The Property constants for Microsphere Spring Boot WebFlux
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface PropertyConstants {
@@ -48,5 +48,5 @@ public interface PropertyConstants {
             defaultValue = DEFAULT_MICROSPHERE_SPRING_BOOT_WEBFLUX_ENABLED,
             source = APPLICATION_SOURCE
     )
-    String MICROSPHERE_SPRING_BOOT_WEBFLUX_ENALBED_PROPERTY_NAME = MICROSPHERE_SPRING_BOOT_WEBFLUX_PROPERTY_NAME_PREFIX + ENABLED_PROPERTY_NAME;
+    String MICROSPHERE_SPRING_BOOT_WEBFLUX_ENABLED_PROPERTY_NAME = MICROSPHERE_SPRING_BOOT_WEBFLUX_PROPERTY_NAME_PREFIX + ENABLED_PROPERTY_NAME;
 }

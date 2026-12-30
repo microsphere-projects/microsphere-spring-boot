@@ -24,7 +24,7 @@ import static io.microsphere.spring.constants.PropertyConstants.MICROSPHERE_SPRI
 /**
  * The Property constants for Microsphere Spring Boot
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface PropertyConstants {
@@ -33,11 +33,11 @@ public interface PropertyConstants {
      * The property name prefix of Microsphere Spring Boot: {@code "microsphere.spring.boot."}.
      * All Microsphere-specific configuration properties should be prefixed with this value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // In application.properties or application.yml
      *   microsphere.spring.boot.logging.level=DEBUG
-     *   microsphere.spring.autoconfigure.exclude=com.example.MyConfig
+     *   microsphere.autoconfigure.exclude=com.example.MyConfig
      * }</pre>
      * or programmatically:
      * <pre>{@code
@@ -52,7 +52,7 @@ public interface PropertyConstants {
      * This constant is used as the default when configuring the logging level for
      * Microsphere Spring Boot components.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   System.out.println("Default logging level: " + PropertyConstants.DEFAULT_MICROSPHERE_SPRING_BOOT_LOGGING_LEVEL);
      *   // Output: Default logging level: TRACE
@@ -65,7 +65,7 @@ public interface PropertyConstants {
      * {@code "microsphere.spring.boot.logging.level"}.
      * Configuring this property allows you to set the logging level for Microsphere Spring Boot components.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // In application.properties or application.yml
      *   microsphere.spring.boot.logging.level=DEBUG

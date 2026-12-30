@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.listener;
 
 import org.springframework.boot.ConfigurableBootstrapContext;
@@ -12,7 +28,7 @@ import org.springframework.core.env.ConfigurableEnvironment;
 /**
  * {@link SpringApplicationRunListener} Adapter
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  * @deprecated since 0.2.9, use the {@link ApplicationListener} for {@link SpringApplicationEvent}
  */
@@ -28,7 +44,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
     /**
      * Construct a new {@link SpringApplicationRunListenerAdapter} with the given application and arguments.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   public class MyRunListener extends SpringApplicationRunListenerAdapter {
      *       public MyRunListener(SpringApplication app, String[] args) {
@@ -50,7 +66,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * Called when the application is starting up with a {@link ConfigurableBootstrapContext}.
      * Subclasses may override this method to perform custom logic during the starting phase.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void starting(ConfigurableBootstrapContext bootstrapContext) {
@@ -67,7 +83,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * Called when the application is starting up (legacy callback without bootstrap context).
      * Subclasses may override this method to perform custom logic during the starting phase.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void starting() {
@@ -82,7 +98,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * Called when the {@link ConfigurableEnvironment} has been prepared.
      * Subclasses may override this method to customize the environment before the context is created.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void environmentPrepared(ConfigurableEnvironment environment) {
@@ -99,7 +115,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * Called when the {@link ConfigurableApplicationContext} has been prepared but before bean definitions are loaded.
      * Subclasses may override this method to perform custom logic after context preparation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void contextPrepared(ConfigurableApplicationContext context) {
@@ -117,7 +133,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * but not yet refreshed.
      * Subclasses may override this method to perform custom logic after context loading.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void contextLoaded(ConfigurableApplicationContext context) {
@@ -134,7 +150,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * Called when the application context has been refreshed and started.
      * Subclasses may override this method to perform custom logic after the context is started.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void started(ConfigurableApplicationContext context) {
@@ -151,7 +167,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * Called when the application is fully running.
      * Subclasses may override this method to perform custom logic when the application is ready.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void running(ConfigurableApplicationContext context) {
@@ -168,7 +184,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
      * Called when the application has failed to start.
      * Subclasses may override this method to handle startup failures.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @Override
      *   public void failed(ConfigurableApplicationContext context, Throwable exception) {
@@ -185,7 +201,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
     /**
      * Return the underlying {@link SpringApplication} instance.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   SpringApplication app = listener.getSpringApplication();
      *   Class<?> mainClass = app.getMainApplicationClass();
@@ -200,7 +216,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
     /**
      * Return the command line arguments passed to the application.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   String[] args = listener.getArgs();
      *   for (String arg : args) {
@@ -217,7 +233,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
     /**
      * Set the order of this listener. Lower values have higher priority.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   listener.setOrder(Ordered.HIGHEST_PRECEDENCE);
      * }</pre>
@@ -231,7 +247,7 @@ public abstract class SpringApplicationRunListenerAdapter implements SpringAppli
     /**
      * Return the order of this listener. Lower values have higher priority.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   int order = listener.getOrder();
      *   System.out.println("Listener order: " + order);

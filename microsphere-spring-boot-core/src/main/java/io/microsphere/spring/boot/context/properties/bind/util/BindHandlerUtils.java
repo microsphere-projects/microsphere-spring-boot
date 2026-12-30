@@ -39,7 +39,7 @@ public abstract class BindHandlerUtils implements Utils {
 
     /**
      * Create a {@link BindHandler} instance based on the given flags.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Create a handler that ignores both unknown and invalid fields
      * BindHandler handler = BindHandlerUtils.createBindHandler(true, true);

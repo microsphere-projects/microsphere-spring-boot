@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.actuate.endpoint;
 
 import org.springframework.boot.actuate.endpoint.InvocationContext;
@@ -26,7 +42,7 @@ import static org.springframework.boot.actuate.endpoint.SecurityContext.NONE;
 /**
  * An aggregation {@link WebEndpoint @WebEndpoint} for all {@link WebEndpoint WebEndpoints}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Endpoint
  * @see WebEndpoint
  * @see PathMappedEndpoint
@@ -41,7 +57,7 @@ public class WebEndpoints {
     /**
      * Constructs a new {@link WebEndpoints} aggregation endpoint with the given {@link WebEndpointsSupplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   WebEndpoints webEndpoints = new WebEndpoints(webEndpointsSupplier);
      * }</pre>
@@ -53,7 +69,7 @@ public class WebEndpoints {
     }
 
     /**
-     * all {@link OperationType#READ Read Opeartion} {@link WebEndpoint WebEndpoints} for Java {@link Method} without arguments
+     * all {@link OperationType#READ Read Operation} {@link WebEndpoint WebEndpoints} for Java {@link Method} without arguments
      *
      * @return
      */
@@ -94,7 +110,7 @@ public class WebEndpoints {
     /**
      * Determines whether the given {@link ExposableWebEndpoint} is a {@link DiscoveredEndpoint}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean exposable = WebEndpoints.isExposableWebEndpoint(webEndpoint);
      * }</pre>
@@ -110,7 +126,7 @@ public class WebEndpoints {
      * Determines whether the given {@link WebOperation} is a candidate for read invocation,
      * i.e., it is a discovered {@link ReadOperation} with no parameters.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean candidate = WebEndpoints.isReadWebOperationCandidate(webOperation);
      * }</pre>

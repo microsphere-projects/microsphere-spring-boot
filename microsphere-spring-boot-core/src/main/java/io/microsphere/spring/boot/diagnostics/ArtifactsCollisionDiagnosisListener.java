@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.diagnostics;
 
 import io.microsphere.annotation.ConfigurationProperty;
@@ -33,7 +49,7 @@ import static io.microsphere.spring.boot.util.SpringApplicationUtils.getResource
  * and it will scan all artifacts in the classpath to detect if there are any duplicate artifacts
  * (same group ID and artifact ID) existing.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <p>
  * To enable this diagnosis, set the property:
  * <pre>
@@ -54,7 +70,7 @@ import static io.microsphere.spring.boot.util.SpringApplicationUtils.getResource
  *         enabled: true
  * </pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ArtifactsCollisionDiagnosisListener implements ApplicationListener<ApplicationContextInitializedEvent> {
@@ -75,7 +91,7 @@ public class ArtifactsCollisionDiagnosisListener implements ApplicationListener<
      * Handles the {@link ApplicationContextInitializedEvent} by diagnosing artifact collisions
      * if the feature is enabled via the {@link #ENABLED_PROPERTY_NAME} property.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // This method is called automatically by Spring Boot when the context is initialized.
      *   // Enable diagnosis in application.properties:
@@ -114,7 +130,7 @@ public class ArtifactsCollisionDiagnosisListener implements ApplicationListener<
     /**
      * Diagnose artifact collisions by scanning the given {@link ClassLoader} for duplicate artifacts.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ArtifactsCollisionDiagnosisListener listener = new ArtifactsCollisionDiagnosisListener();
      *   Set<String> collisions = listener.diagnose(Thread.currentThread().getContextClassLoader());
@@ -146,7 +162,7 @@ public class ArtifactsCollisionDiagnosisListener implements ApplicationListener<
      * Build a map of colliding artifacts from the given list. An artifact is considered colliding
      * if another artifact with the same identifier (groupId:artifactId) already exists in the list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ArtifactDetector detector = new ArtifactDetector(classLoader);
      *   List<Artifact> artifacts = detector.detect(false);

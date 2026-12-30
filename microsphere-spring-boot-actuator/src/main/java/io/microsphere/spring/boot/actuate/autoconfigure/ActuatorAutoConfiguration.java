@@ -32,7 +32,7 @@ import static org.springframework.core.Ordered.LOWEST_PRECEDENCE;
 /**
  * Actuator Spring Boot Auto-Configuration
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EnableAutoConfiguration
  * @since 1.0.0
  */
@@ -97,7 +97,7 @@ public class ActuatorAutoConfiguration {
      * Creates a {@link MonitoredThreadPoolTaskScheduler} bean for actuator tasks, configured
      * with the given pool size and thread name prefix.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Declared as a Spring bean; injected via:
      *   @Autowired

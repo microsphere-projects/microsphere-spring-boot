@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.context;
 
 import io.microsphere.annotation.Nonnull;
@@ -17,7 +33,7 @@ import static org.springframework.util.ClassUtils.isPresent;
  * that might be created by Spring Cloud. It extends {@link OnceApplicationPreparedEventListener} to provide
  * specialized behavior for main application contexts.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyMainApplicationListener extends OnceMainApplicationPreparedEventListener {
  *
@@ -30,7 +46,7 @@ import static org.springframework.util.ClassUtils.isPresent;
  * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see OnceApplicationPreparedEventListener
  * @since 1.0.0
  */
@@ -56,7 +72,7 @@ public abstract class OnceMainApplicationPreparedEventListener extends OnceAppli
      * {@link #isIgnored(ConfigurableApplicationContext)}. This final implementation ignores
      * the {@link SpringApplication} and args parameters.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Typically invoked internally by the framework:
      *   boolean ignored = listener.isIgnored(springApplication, args, context);
@@ -76,7 +92,7 @@ public abstract class OnceMainApplicationPreparedEventListener extends OnceAppli
      * if it is a bootstrap context or not the main application context when the
      * {@code BootstrapApplicationListener} is present on the classpath.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   OnceMainApplicationPreparedEventListener listener = ...;
      *   boolean ignored = listener.isIgnored(applicationContext);
@@ -100,7 +116,7 @@ public abstract class OnceMainApplicationPreparedEventListener extends OnceAppli
      * by comparing its {@linkplain ConfigurableApplicationContext#getId() id} with the
      * configured bootstrap context id.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean bootstrap = listener.isBootstrapContext(applicationContext);
      *   if (bootstrap) {
@@ -119,7 +135,7 @@ public abstract class OnceMainApplicationPreparedEventListener extends OnceAppli
      * Determines whether the given application context is the main application context.
      * The main context is identified by having a parent that is the bootstrap context.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean isMain = listener.isMainApplicationContext(applicationContext);
      *   if (isMain) {
@@ -150,7 +166,7 @@ public abstract class OnceMainApplicationPreparedEventListener extends OnceAppli
     /**
      * Retrieves the bootstrap context id from the given application context's environment.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   String bootstrapId = listener.getBootstrapContextId(applicationContext);
      *   System.out.println("Bootstrap context id: " + bootstrapId);
@@ -168,7 +184,7 @@ public abstract class OnceMainApplicationPreparedEventListener extends OnceAppli
      * Retrieves the bootstrap context id from the given environment by reading the
      * {@value #BOOTSTRAP_CONTEXT_ID_PROPERTY_NAME} property.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurableEnvironment env = applicationContext.getEnvironment();
      *   String bootstrapId = listener.getBootstrapContextId(env);

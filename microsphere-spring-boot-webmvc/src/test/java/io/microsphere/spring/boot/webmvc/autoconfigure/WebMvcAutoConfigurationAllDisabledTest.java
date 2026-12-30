@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * {@link WebMvcAutoConfiguration} Test with all disalbed components
+ * {@link WebMvcAutoConfiguration} Test with all disabled components
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see WebMvcAutoConfiguration

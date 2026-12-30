@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.spring.boot.env;
 
 import io.microsphere.logging.Logger;
@@ -40,7 +56,7 @@ import static org.springframework.core.io.support.SpringFactoriesLoader.loadFact
  *   <li>Resources specified through {@link io.microsphere.spring.boot.util.SpringApplicationUtils#getDefaultPropertiesResources()}</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <p>Example usage in a custom {@link DefaultPropertiesPostProcessor}:</p>
  *
  * <pre>{@code
@@ -83,7 +99,7 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
      * Constructs a new {@link DefaultPropertiesApplicationListener} with the
      * {@link #DEFAULT_ORDER default order}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   DefaultPropertiesApplicationListener listener = new DefaultPropertiesApplicationListener();
      *   listener.onApplicationEvent(event);
@@ -97,7 +113,7 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
      * Handles the {@link ApplicationEnvironmentPreparedEvent} by processing and merging
      * default properties from various sources into the Spring Boot application environment.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   DefaultPropertiesApplicationListener listener = new DefaultPropertiesApplicationListener();
      *   // Typically invoked automatically by the Spring event system:
@@ -233,7 +249,7 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
     /**
      * Returns the order value of this listener. Lower values have higher priority.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   DefaultPropertiesApplicationListener listener = new DefaultPropertiesApplicationListener();
      *   int order = listener.getOrder();
@@ -250,7 +266,7 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
     /**
      * Sets the order value of this listener. Lower values have higher priority.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   DefaultPropertiesApplicationListener listener = new DefaultPropertiesApplicationListener();
      *   listener.setOrder(Ordered.HIGHEST_PRECEDENCE);

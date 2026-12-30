@@ -391,16 +391,16 @@ class ConfigurationPropertiesBeanContext {
 
     Object cloneBean() {
         Object bean = getBean();
-        Object clnoedBean = null;
+        Object clonedBean = null;
         Class<?> beanClass = getBeanClass();
         Constructor<?> bindConstructor = this.bindConstructor;
         if (bindConstructor == null) {
-            clnoedBean = instantiateClass(beanClass);
-            copyProperties(bean, clnoedBean);
+            clonedBean = instantiateClass(beanClass);
+            copyProperties(bean, clonedBean);
         } else {
-            clnoedBean = bean;
+            clonedBean = bean;
         }
-        return clnoedBean;
+        return clonedBean;
     }
 
     static Map<String, ConfigurationPropertiesBeanContext> buildConfigurationPropertiesBeanContexts(ConfigurableApplicationContext context) {
@@ -517,7 +517,7 @@ class ConfigurationPropertiesBeanContext {
      * Determines whether the given {@link PropertyDescriptor} is a candidate for binding.
      * A property is a candidate unless its read method is declared directly on {@link Object}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertyDescriptor descriptor = BeanUtils.getPropertyDescriptor(MyConfig.class, "port");
      *   boolean candidate = ConfigurationPropertiesBeanContext.isCandidateProperty(descriptor); // true
@@ -541,7 +541,7 @@ class ConfigurationPropertiesBeanContext {
      * Determines whether the given class is a candidate for configuration property binding.
      * Primitives, wrappers, classes from {@code java.*} packages, and non-concrete classes are excluded.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean candidate1 = ConfigurationPropertiesBeanContext.isCandidateClass(MyConfig.class); // true
      *   boolean candidate2 = ConfigurationPropertiesBeanContext.isCandidateClass(String.class);   // false

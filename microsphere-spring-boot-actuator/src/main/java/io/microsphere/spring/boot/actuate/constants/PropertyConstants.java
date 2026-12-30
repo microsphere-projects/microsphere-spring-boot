@@ -21,13 +21,13 @@ import static io.microsphere.spring.boot.constants.PropertyConstants.MICROSPHERE
 /**
  * The Property constants for Microsphere Spring Boot Actuator
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface PropertyConstants {
 
     /**
-     * The property name prefix of Microsphere Spring Boot : "microsphere.spring.boot.actuator."
+     * The property name prefix of Microsphere Spring Boot Actuator : "microsphere.spring.boot.actuator."
      */
     String MICROSPHERE_SPRING_BOOT_ACTUATOR_PROPERTY_NAME_PREFIX = MICROSPHERE_SPRING_BOOT_PROPERTY_NAME_PREFIX + "actuator.";
 

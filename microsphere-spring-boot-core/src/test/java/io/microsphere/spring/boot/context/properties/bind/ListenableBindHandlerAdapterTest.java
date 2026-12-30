@@ -37,6 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.boot.context.properties.bind.Bindable.of;
+import static org.springframework.boot.context.properties.source.ConfigurationPropertyName.of;
 import static org.springframework.boot.context.properties.source.ConfigurationPropertySources.get;
 
 /**
@@ -88,7 +89,7 @@ class ListenableBindHandlerAdapterTest {
                 return error;
             }
         }, emptyList());
-        ConfigurationPropertyName name = ConfigurationPropertyName.of("server");
+        ConfigurationPropertyName name = of("server");
         BindContext context = null;
         Exception error = new Exception("For testing...");
         assertSame(error, adapter.onFailure(name, bindable, context, error));

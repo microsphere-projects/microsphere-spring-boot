@@ -24,9 +24,9 @@ import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.DEFA
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.DEFAULT_MICROSPHERE_SPRING_WEBMVC_CONTENT_NEGOTIATION_ENABLED;
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.FILTER_PROPERTY_NAME_PREFIX;
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.LOGGING_PROPERTY_NAME_PREFIX;
-import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_ENALBED_PROPERTY_NAME;
+import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_ENABLED_PROPERTY_NAME;
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_FILTER_ENABLED_PROPERTY_NAME;
-import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENALBED_PROPERTY_NAME;
+import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENABLED_PROPERTY_NAME;
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_BOOT_WEBMVC_PROPERTY_NAME_PREFIX;
 import static io.microsphere.spring.boot.webmvc.constants.PropertyConstants.MICROSPHERE_SPRING_WEBMVC_CONTENT_NEGOTIATION_ENABLED_PROPERTY_NAME;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -47,11 +47,11 @@ class PropertyConstantsTest {
         assertEquals("true", DEFAULT_MICROSPHERE_SPRING_BOOT_WEBMVC_FILTER_ENABLED);
         assertEquals("true", DEFAULT_MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENABLED);
         assertEquals("true", DEFAULT_MICROSPHERE_SPRING_WEBMVC_CONTENT_NEGOTIATION_ENABLED);
-        assertEquals("microsphere.spring.boot.webmvc.enabled", MICROSPHERE_SPRING_BOOT_WEBMVC_ENALBED_PROPERTY_NAME);
+        assertEquals("microsphere.spring.boot.webmvc.enabled", MICROSPHERE_SPRING_BOOT_WEBMVC_ENABLED_PROPERTY_NAME);
         assertEquals("microsphere.spring.boot.webmvc.filter.", FILTER_PROPERTY_NAME_PREFIX);
         assertEquals("microsphere.spring.boot.webmvc.filter.enabled", MICROSPHERE_SPRING_BOOT_WEBMVC_FILTER_ENABLED_PROPERTY_NAME);
         assertEquals("microsphere.spring.webmvc.content-negotiation.enabled", MICROSPHERE_SPRING_WEBMVC_CONTENT_NEGOTIATION_ENABLED_PROPERTY_NAME);
         assertEquals("microsphere.spring.boot.webmvc.logging.", LOGGING_PROPERTY_NAME_PREFIX);
-        assertEquals("microsphere.spring.boot.webmvc.logging.enabled", MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENALBED_PROPERTY_NAME);
+        assertEquals("microsphere.spring.boot.webmvc.logging.enabled", MICROSPHERE_SPRING_BOOT_WEBMVC_LOGGING_ENABLED_PROPERTY_NAME);
     }
 }

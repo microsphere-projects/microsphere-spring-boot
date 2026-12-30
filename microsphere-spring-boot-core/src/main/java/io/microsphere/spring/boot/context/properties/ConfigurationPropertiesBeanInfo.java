@@ -17,24 +17,25 @@
 package io.microsphere.spring.boot.context.properties;
 
 import io.microsphere.annotation.Nonnull;
-import org.springframework.beans.BeanUtils;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.beans.PropertyDescriptor;
 import java.util.List;
-import java.util.Objects;
 
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.spring.boot.context.properties.util.ConfigurationPropertiesUtils.CONFIGURATION_PROPERTIES_CLASS;
 import static io.microsphere.util.ArrayUtils.arrayToString;
 import static io.microsphere.util.Assert.assertNotNull;
+import static java.util.Objects.equals;
 import static java.util.Objects.hash;
+import static org.springframework.beans.BeanUtils.getPropertyDescriptor;
+import static org.springframework.beans.BeanUtils.getPropertyDescriptors;
 import static org.springframework.util.StringUtils.hasText;
 
 /**
  * The information class for introspecting the bean annotated {@link ConfigurationProperties @ConfigurationProperties}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create instance with bean class only
  * ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(MyConfiguration.class);
@@ -79,7 +80,7 @@ public class ConfigurationPropertiesBeanInfo {
      * Constructs a {@link ConfigurationPropertiesBeanInfo} by introspecting the given bean class
      * for its {@link ConfigurationProperties @ConfigurationProperties} annotation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   @ConfigurationProperties(prefix = "app")
      *   public class AppProperties { }
@@ -97,7 +98,7 @@ public class ConfigurationPropertiesBeanInfo {
      * Constructs a {@link ConfigurationPropertiesBeanInfo} with the given bean class and annotation,
      * deriving the prefix from the annotation's {@code prefix} or {@code value} attribute.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationProperties annotation = AppProperties.class.getAnnotation(ConfigurationProperties.class);
      *   ConfigurationPropertiesBeanInfo info =
@@ -124,13 +125,13 @@ public class ConfigurationPropertiesBeanInfo {
         this.beanClass = beanClass;
         this.annotation = annotation;
         this.prefix = prefix;
-        this.propertyDescriptors = BeanUtils.getPropertyDescriptors(beanClass);
+        this.propertyDescriptors = getPropertyDescriptors(beanClass);
     }
 
     /**
      * Returns the bean class associated with this info.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   Class<?> beanClass = info.getBeanClass(); // AppProperties.class
@@ -145,7 +146,7 @@ public class ConfigurationPropertiesBeanInfo {
     /**
      * Returns the {@link ConfigurationProperties} annotation of the bean.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   ConfigurationProperties annotation = info.getAnnotation();
@@ -161,7 +162,7 @@ public class ConfigurationPropertiesBeanInfo {
     /**
      * Returns the property name prefix for this configuration properties bean.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   String prefix = info.getPrefix(); // e.g. "app"
@@ -176,7 +177,7 @@ public class ConfigurationPropertiesBeanInfo {
     /**
      * Returns all {@link PropertyDescriptor}s of the bean class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   List<PropertyDescriptor> descriptors = info.getPropertyDescriptors();
@@ -192,7 +193,7 @@ public class ConfigurationPropertiesBeanInfo {
     /**
      * Returns the {@link PropertyDescriptor} for the specified property name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   PropertyDescriptor descriptor = info.getPropertyDescriptor("name");
@@ -202,13 +203,13 @@ public class ConfigurationPropertiesBeanInfo {
      * @return the {@link PropertyDescriptor}, or {@code null} if not found
      */
     public PropertyDescriptor getPropertyDescriptor(String name) {
-        return BeanUtils.getPropertyDescriptor(beanClass, name);
+        return getPropertyDescriptor(beanClass, name);
     }
 
     /**
      * Compares this instance with the specified object for equality based on bean class and prefix.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info1 = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   ConfigurationPropertiesBeanInfo info2 = new ConfigurationPropertiesBeanInfo(AppProperties.class);
@@ -229,16 +230,16 @@ public class ConfigurationPropertiesBeanInfo {
 
         ConfigurationPropertiesBeanInfo that = (ConfigurationPropertiesBeanInfo) o;
 
-        if (!Objects.equals(beanClass, that.beanClass)) {
+        if (!equals(beanClass, that.beanClass)) {
             return false;
         }
-        return Objects.equals(prefix, that.prefix);
+        return equals(prefix, that.prefix);
     }
 
     /**
      * Returns a hash code based on the bean class and prefix.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   int hash = info.hashCode();
@@ -254,7 +255,7 @@ public class ConfigurationPropertiesBeanInfo {
     /**
      * Returns a string representation including bean class, annotation, prefix, and property descriptors.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ConfigurationPropertiesBeanInfo info = new ConfigurationPropertiesBeanInfo(AppProperties.class);
      *   System.out.println(info.toString());
