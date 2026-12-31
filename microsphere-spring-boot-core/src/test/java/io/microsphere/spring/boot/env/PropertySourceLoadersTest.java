@@ -18,15 +18,19 @@ package io.microsphere.spring.boot.env;
 
 import io.microsphere.spring.test.junit.jupiter.SpringLoggingTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.boot.env.OriginTrackedMapPropertySource;
 import org.springframework.boot.origin.OriginLookup;
 import org.springframework.core.env.PropertySource;
 import org.springframework.core.io.DefaultResourceLoader;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.mock.env.MockPropertySource;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import static io.microsphere.collection.Sets.ofSet;
@@ -67,6 +71,14 @@ class PropertySourceLoadersTest {
 
         PropertySource propertySource = propertySources.get(1);
         assertPropertySource(propertySource);
+    }
+
+    @Test
+    void testLoadRequiresExtensionSeparator(@TempDir Path directory) throws IOException {
+        for (String name : List.of("custom-xproperties", "notyaml", "backup.properties.bak")) {
+            Path file = Files.writeString(directory.resolve(name), "key: value");
+            assertTrue(propertySourceLoaders.load(TEST_PROPERTY_NAME, new FileSystemResource(file)).isEmpty(), name);
+        }
     }
 
     @Test
