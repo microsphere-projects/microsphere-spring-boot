@@ -17,7 +17,6 @@
 
 package io.microsphere.spring.boot.webflux.autoconfigure;
 
-
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;

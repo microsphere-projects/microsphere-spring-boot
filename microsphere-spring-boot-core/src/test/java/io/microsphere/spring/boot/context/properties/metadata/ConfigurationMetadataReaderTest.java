@@ -72,7 +72,6 @@ class ConfigurationMetadataReaderTest {
         });
         ConfigurationMetadata metadata = this.reader.read();
         assertTrue(metadata.getItems().isEmpty());
-
     }
 
     @Test

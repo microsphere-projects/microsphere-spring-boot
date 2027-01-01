@@ -77,6 +77,5 @@ class ConfigurationMetadataRepositoryTest {
 
         ConfigurationMetadataReader configurationMetadataReader = repository.getConfigurationMetadataReader();
         assertNotNull(configurationMetadataReader);
-
     }
 }

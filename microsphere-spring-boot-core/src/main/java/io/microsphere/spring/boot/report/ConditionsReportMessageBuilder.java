@@ -116,15 +116,15 @@ public class ConditionsReportMessageBuilder {
     }
 
     private void appendTitle(String id, StringBuilder reportMessage) {
-        appendLine(reportMessage, "Spring Boot condition information[context: {}]：", id);
+        appendLine(reportMessage, "Spring Boot condition information[context: {}]:", id);
     }
 
     private void appendExclusions(ConditionEvaluationReport report, StringBuilder reportMessage) {
-        appendLine(reportMessage, "Conditional exclusion list:{}", report.getExclusions());
+        appendLine(reportMessage, "Conditional exclusion list: {}", report.getExclusions());
     }
 
     private void appendUnconditionalClasses(ConditionEvaluationReport report, StringBuilder reportMessage) {
-        appendLine(reportMessage, "List of non-conditional classes:{}", report.getUnconditionalClasses());
+        appendLine(reportMessage, "List of non-conditional classes: {}", report.getUnconditionalClasses());
     }
 
     private void appendConditionAndOutcomes(ConditionEvaluationReport report, StringBuilder reportMessage) {
@@ -139,15 +139,15 @@ public class ConditionsReportMessageBuilder {
                                             Set<String> basePackages, StringBuilder reportMessage) {
         boolean matched = false;
 
-        for (String backPackage : basePackages) {
-            if (source.startsWith(backPackage)) {
+        for (String basePackage : basePackages) {
+            if (source.startsWith(basePackage)) {
                 matched = true;
                 break;
             }
         }
 
         if (matched) {
-            appendLine(reportMessage, "Bean definition source:{} , {}", source, combineOutcomesMessage(conditionAndOutcomes));
+            appendLine(reportMessage, "Bean definition source: {}, {}", source, combineOutcomesMessage(conditionAndOutcomes));
         }
     }
 

@@ -17,7 +17,6 @@
 
 package io.microsphere.spring.boot.webmvc.autoconfigure;
 
-
 import io.microsphere.spring.boot.webmvc.autoconfigure.WebMvcAutoConfiguration.LoggingConfiguration;
 import io.microsphere.spring.web.servlet.filter.ContentCachingFilter;
 import io.microsphere.spring.webmvc.annotation.WebMvcExtensionConfiguration;

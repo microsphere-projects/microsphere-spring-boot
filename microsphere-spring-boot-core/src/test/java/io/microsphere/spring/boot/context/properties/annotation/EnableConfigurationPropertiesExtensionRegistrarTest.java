@@ -17,7 +17,6 @@
 
 package io.microsphere.spring.boot.context.properties.annotation;
 
-
 import io.microsphere.spring.boot.context.properties.ListenableConfigurationPropertiesBindHandlerAdvisor;
 import io.microsphere.spring.boot.context.properties.TestConfigurationPropertiesBindHandlerAdvisor;
 import io.microsphere.spring.boot.context.properties.bind.EventPublishingConfigurationPropertiesBeanPropertyChangedListener;
@@ -162,5 +161,4 @@ class EnableConfigurationPropertiesExtensionRegistrarTest {
             assertFalse(isBeanPresent(this.context, TestConfigurationPropertiesBindHandlerAdvisor.class));
         }
     }
-
 }

@@ -41,5 +41,4 @@ class SpringBootPropertyConstantsTest {
         assertEquals("configurationProperties", ATTACHED_PROPERTY_SOURCE_NAME);
         assertEquals(getStaticFieldValue(true, ConfigurationPropertySources.class, "ATTACHED_PROPERTY_SOURCE_NAME"), ATTACHED_PROPERTY_SOURCE_NAME);
     }
-
 }

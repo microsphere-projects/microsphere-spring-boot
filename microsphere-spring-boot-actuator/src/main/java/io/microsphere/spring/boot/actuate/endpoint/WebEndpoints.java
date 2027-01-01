@@ -69,9 +69,10 @@ public class WebEndpoints {
     }
 
     /**
-     * all {@link OperationType#READ Read Operation} {@link WebEndpoint WebEndpoints} for Java {@link Method} without arguments
+     * Invokes all {@link OperationType#READ Read Operations} of the discovered {@link WebEndpoint WebEndpoints}
+     * that have no arguments, excluding this endpoint itself.
      *
-     * @return
+     * @return a map of operation IDs to their invocation results
      */
     @ReadOperation
     public Map<String, Object> invokeReadOperations() {

@@ -141,7 +141,6 @@ class BindUtilsTest {
         assertTrue(isBoundProperty(context));
     }
 
-
     static class TestBindConstructorClass {
 
         private ServerProperties serverProperties;
@@ -150,6 +149,5 @@ class BindUtilsTest {
         public TestBindConstructorClass(ServerProperties serverProperties) {
             this.serverProperties = serverProperties;
         }
-
     }
 }

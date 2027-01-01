@@ -56,7 +56,6 @@ public class SpringApplicationDefaultPropertiesPostProcessor implements DefaultP
      */
     @Override
     public void initializeResources(Set<String> defaultPropertiesResources) {
-        // Loads all PropertySource Class-Path resources with the wildcard pattern "/config/default/*.*"
         defaultPropertiesResources.add(DEFAULT_PROPERTIES_RESOURCES_PATTERN);
     }
 }
