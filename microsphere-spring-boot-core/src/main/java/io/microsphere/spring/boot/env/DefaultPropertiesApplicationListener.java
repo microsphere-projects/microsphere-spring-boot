@@ -140,12 +140,12 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
         ClassLoader classLoader = resourceLoader.getClassLoader();
         PropertySourceLoaders propertySourceLoaders = new PropertySourceLoaders(resourceLoader);
         List<DefaultPropertiesPostProcessor> defaultPropertiesPostProcessors = loadFactories(DefaultPropertiesPostProcessor.class, classLoader);
-        // DefaultPropertiesPostProcessor execute
+        // Execute all DefaultPropertiesPostProcessor instances
         for (DefaultPropertiesPostProcessor defaultPropertiesPostProcessor : defaultPropertiesPostProcessors) {
             postProcessDefaultProperties(defaultPropertiesPostProcessor, propertySourceLoaders, resourceLoader, defaultProperties);
         }
 
-        // Compatible SpringApplicationUtils#getDefaultPropertiesResources way
+        // Load the default properties resources in a manner compatible with SpringApplicationUtils#getDefaultPropertiesResources
         loadDefaultPropertiesResources(propertySourceLoaders, resourceLoader, defaultProperties);
     }
 
@@ -154,7 +154,7 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
                                                 Map<String, Object> defaultProperties) {
         Set<String> defaultPropertiesResources = getDefaultPropertiesResources();
         if (logger.isTraceEnabled()) {
-            logger.trace("Start loading from SpringApplicationUtils.loadDefaultPropertiesResources() 'defaultProperties resources: {}", defaultPropertiesResources);
+            logger.trace("Start loading the 'defaultProperties' resources from SpringApplicationUtils#getDefaultPropertiesResources: {}", defaultPropertiesResources);
         }
         loadDefaultProperties(defaultPropertiesResources, propertySourceLoaders, resourceLoader, defaultProperties);
     }
@@ -168,7 +168,7 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
         String processorClassName = defaultPropertiesPostProcessor.getClass().getName();
 
         if (logger.isTraceEnabled()) {
-            logger.trace("DefaultPropertiesPostProcessor '{}' start processing 'defaultProperties: {}", processorClassName, defaultPropertiesResources);
+            logger.trace("DefaultPropertiesPostProcessor '{}' start processing 'defaultProperties': {}", processorClassName, defaultPropertiesResources);
         }
         defaultPropertiesPostProcessor.initializeResources(defaultPropertiesResources);
 
@@ -177,7 +177,7 @@ public class DefaultPropertiesApplicationListener implements ApplicationListener
 
         defaultPropertiesPostProcessor.postProcess(defaultProperties);
         if (logger.isTraceEnabled()) {
-            logger.trace("DefaultPropertiesPostProcessor '{}' end processing 'defaultProperties: {}", processorClassName, defaultPropertiesResources);
+            logger.trace("DefaultPropertiesPostProcessor '{}' end processing 'defaultProperties': {}", processorClassName, defaultPropertiesResources);
         }
     }
 

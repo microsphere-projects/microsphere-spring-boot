@@ -34,7 +34,7 @@ import static io.microsphere.spring.boot.util.SpringApplicationUtils.log;
  * @see SpringApplicationRunListener
  * @see SpringApplicationUtils
  * @since 1.0.0
- * @deprecated
+ * @deprecated since 0.2.9, use the {@link org.springframework.context.ApplicationListener} for {@link org.springframework.boot.context.event.SpringApplicationEvent}
  */
 @Deprecated(since = "0.2.9", forRemoval = true)
 public class LoggingSpringApplicationRunListener extends SpringApplicationRunListenerAdapter {
@@ -104,7 +104,6 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     public void environmentPrepared(ConfigurableEnvironment environment) {
         super.environmentPrepared(environment);
         log(getSpringApplication(), getArgs(), "environmentPrepared : {}", environment);
-
     }
 
     /**
@@ -122,7 +121,6 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     public void contextPrepared(ConfigurableApplicationContext context) {
         super.contextPrepared(context);
         log(getSpringApplication(), getArgs(), context, "contextPrepared : {}", context);
-
     }
 
     /**
@@ -157,7 +155,6 @@ public class LoggingSpringApplicationRunListener extends SpringApplicationRunLis
     public void started(ConfigurableApplicationContext context) {
         super.started(context);
         log(getSpringApplication(), getArgs(), context, "started : {}", context);
-
     }
 
     /**

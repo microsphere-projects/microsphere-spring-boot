@@ -130,7 +130,6 @@ public abstract class OnceApplicationPreparedEventListener implements Applicatio
         markProcessed(contextId);
 
         onApplicationEvent(springApplication, args, context);
-
     }
 
     /**

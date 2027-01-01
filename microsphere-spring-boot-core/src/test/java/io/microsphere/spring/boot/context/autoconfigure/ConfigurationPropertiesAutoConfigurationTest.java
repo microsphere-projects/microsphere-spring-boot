@@ -17,7 +17,6 @@
 
 package io.microsphere.spring.boot.context.autoconfigure;
 
-
 import io.microsphere.spring.boot.context.properties.ListenableConfigurationPropertiesBindHandlerAdvisor;
 import io.microsphere.spring.boot.context.properties.TestConfigurationPropertiesBindHandlerAdvisor;
 import io.microsphere.spring.boot.context.properties.bind.EventPublishingConfigurationPropertiesBeanPropertyChangedListener;

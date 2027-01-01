@@ -74,7 +74,6 @@ class ApplicationAutoConfigurationTest {
 
         @Resource
         public void setLoggingBeanListener(LoggingBeanListener loggingBeanListener) {
-
         }
 
         public TestConfig(ObjectProvider<BeanListener[]> beanListeners,
@@ -82,6 +81,5 @@ class ApplicationAutoConfigurationTest {
             this.beanListeners = beanListeners;
             this.beanListenersList = beanListenersList;
         }
-
     }
 }

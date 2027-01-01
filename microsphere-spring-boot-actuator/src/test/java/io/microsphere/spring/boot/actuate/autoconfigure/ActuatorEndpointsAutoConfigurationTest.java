@@ -138,5 +138,4 @@ class ActuatorEndpointsAutoConfigurationTest {
             assertNull(this.configurationPropertiesEndpoint);
         }
     }
-
 }

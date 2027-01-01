@@ -170,7 +170,6 @@ class EventPublishingConfigurationPropertiesBeanPropertyChangedListenerTest {
         assertEquals(Locale.class, event.getPropertyType().resolve());
         assertEquals(US, event.getOldValue());
         assertEquals(SIMPLIFIED_CHINESE, event.getNewValue());
-
     }
 
     @Test
@@ -195,7 +194,6 @@ class EventPublishingConfigurationPropertiesBeanPropertyChangedListenerTest {
         assertEquals(Map.class, event.getPropertyType().resolve());
         assertEquals(properties, event.getOldValue());
         assertEquals(ofMap("key-1", "value-x", "key-2", "value-2", "key-3", "value-3"), event.getNewValue());
-
     }
 
     @Test
