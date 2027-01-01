@@ -39,7 +39,6 @@ import static io.microsphere.spring.beans.BeanSource.SPRING_FACTORIES;
 import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-
 /**
  * An extension annotation of {@link EnableConfigurationProperties @EnableConfigurationProperties} that provides
  * advanced configuration properties binding features.

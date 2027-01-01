@@ -169,7 +169,7 @@ public class ConfigurationPropertiesBeanContextTest {
         assertFalse(isCandidateClass(Integer.class));
         // enumeration type
         assertFalse(isCandidateClass(TimeUnit.class));
-        // String is candidate class,but is under java.lang package.
+        // String is a candidate class, but it is under the java.lang package.
         assertFalse(isCandidateClass(String.class));
         // current class
         assertTrue(isCandidateClass(getClass()));

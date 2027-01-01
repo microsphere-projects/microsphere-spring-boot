@@ -55,7 +55,6 @@ class ListenableConfigurationPropertiesBindHandlerAdvisorTest {
 
     @Test
     void test() {
-
     }
 
     static class MyBindListener implements BindListener {

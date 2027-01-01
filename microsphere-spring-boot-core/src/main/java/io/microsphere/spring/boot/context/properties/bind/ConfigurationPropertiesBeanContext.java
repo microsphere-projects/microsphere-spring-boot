@@ -422,7 +422,8 @@ class ConfigurationPropertiesBeanContext {
     }
 
     /**
-     * Clone object to avoid the newValue is changed by other code, which will cause the oldValue and newValue are same.
+     * Clones the given value to prevent the new value from being modified by other code,
+     * which would make the old and new values the same.
      *
      * @param value the value to be cloned
      * @return the cloned value
@@ -443,13 +444,13 @@ class ConfigurationPropertiesBeanContext {
                 return beanWrapper.getPropertyValue(propertyPath);
             }
             if (logger.isTraceEnabled()) {
-                logger.trace("The property[path: {}] can't be readable for in the Bean[{}]", propertyPath,
+                logger.trace("The property[path: {}] is not readable in the Bean[{}]", propertyPath,
                         beanWrapper.getWrappedInstance());
             }
             return null;
         }, e -> {
             if (logger.isWarnEnabled()) {
-                logger.warn("Can't get property value for property path : '{}' in the Bean[{}]", propertyPath,
+                logger.warn("Can't get the property value for the property path '{}' in the Bean[{}]", propertyPath,
                         beanWrapper.getWrappedInstance(), e);
             }
             return null;
@@ -485,7 +486,7 @@ class ConfigurationPropertiesBeanContext {
             return false;
         }, e -> {
             if (logger.isWarnEnabled()) {
-                logger.warn("Can't set property value for property path : '{}' in the Bean[{}]", propertyPath,
+                logger.warn("Can't set the property value for the property path '{}' in the Bean[{}]", propertyPath,
                         beanWrapper.getWrappedInstance(), e);
             }
             return false;

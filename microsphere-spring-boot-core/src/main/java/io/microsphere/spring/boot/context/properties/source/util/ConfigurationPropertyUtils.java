@@ -23,6 +23,7 @@ import io.microsphere.spring.boot.context.properties.bind.ConfigurationPropertie
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.BindContext;
 import org.springframework.boot.context.properties.bind.Bindable;
+import org.springframework.boot.context.properties.bind.DataObjectPropertyName;
 import org.springframework.boot.context.properties.source.ConfigurationProperty;
 import org.springframework.boot.context.properties.source.ConfigurationPropertyName;
 
@@ -36,7 +37,6 @@ import static io.microsphere.reflect.FieldUtils.getFieldValue;
 import static io.microsphere.reflect.FieldUtils.setFieldValue;
 import static io.microsphere.util.ClassLoaderUtils.loadClass;
 import static io.microsphere.util.StringUtils.substringBeforeLast;
-import static org.springframework.boot.context.properties.bind.DataObjectPropertyName.toDashedForm;
 import static org.springframework.core.ResolvableType.NONE;
 import static org.springframework.util.ReflectionUtils.doWithFields;
 
@@ -147,7 +147,7 @@ public abstract class ConfigurationPropertyUtils {
      */
     @Nonnull
     public static String toDashedForm(String name) {
-        return toDashedForm(name);
+        return DataObjectPropertyName.toDashedForm(name);
     }
 
     /**

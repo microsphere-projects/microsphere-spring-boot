@@ -97,5 +97,4 @@ public interface BindListener {
      */
     default void onFinish(ConfigurationPropertyName name, Bindable<?> target, BindContext context, Object result) {
     }
-
 }

@@ -55,7 +55,6 @@ public class OriginTrackedConfigurationPropertyInitializer extends ConfigurableA
 
     private PropertySourceLoaders propertySourceLoaders;
 
-
     /**
      * Initializes the application context by storing references and registering this instance
      * as a bean in the bean factory. This override sets up the {@link PropertySourceLoaders}

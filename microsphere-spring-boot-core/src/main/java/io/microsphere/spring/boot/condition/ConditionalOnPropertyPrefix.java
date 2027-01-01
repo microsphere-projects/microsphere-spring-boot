@@ -63,5 +63,4 @@ public @interface ConditionalOnPropertyPrefix {
      * @return prefix values of properties.
      */
     String[] value();
-
 }

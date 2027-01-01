@@ -27,7 +27,7 @@ import static java.lang.System.err;
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
- * @deprecated
+ * @deprecated since 0.2.9, use the {@link org.springframework.context.ApplicationListener} for {@link org.springframework.boot.context.event.SpringApplicationEvent}
  */
 @Deprecated(since = "0.2.9", forRemoval = true)
 public class FailureReportSpringApplicationRunListener extends SpringApplicationRunListenerAdapter {

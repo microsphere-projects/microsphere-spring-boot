@@ -145,7 +145,7 @@ public class ArtifactsCollisionDiagnosisListener implements ApplicationListener<
     protected Set<String> diagnose(ClassLoader classLoader) {
         ArtifactDetector detector = new ArtifactDetector(classLoader);
         List<Artifact> artifacts = detector.detect(false);
-        //  Artifacts conflict Map
+        // Artifacts conflict map
         Map<String, Artifact> artifactsCollisionMap = getArtifactsCollisionMap(artifacts);
         if (!artifactsCollisionMap.isEmpty()) {
             StringJoiner stringJoiner = new StringJoiner(LINE_SEPARATOR, "-\t", "");
