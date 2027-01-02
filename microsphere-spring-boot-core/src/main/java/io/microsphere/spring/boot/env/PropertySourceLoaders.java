@@ -216,7 +216,7 @@ public class PropertySourceLoaders implements PropertySourceLoader {
         String path = resourceURL.getPath();
         boolean supported = false;
         for (String fileExtension : fileExtensions) {
-            if (path.endsWith(fileExtension)) {
+            if (path.endsWith("." + fileExtension)) {
                 supported = true;
                 break;
             }
