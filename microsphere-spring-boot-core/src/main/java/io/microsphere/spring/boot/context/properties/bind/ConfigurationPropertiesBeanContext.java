@@ -119,15 +119,15 @@ class ConfigurationPropertiesBeanContext {
      * @param beanType             the bean type
      * @param annotationAttributes the {@link AnnotationAttributes} of {@link ConfigurationProperties}
      * @param context              {@link ConfigurableApplicationContext}
-     * @throws IllegalArgumentException If <code>beanClass</code> or <code>annotation</code> or <code>context</code> argument is null,
-     *                                  or the <code>prefix</code> is blank
+     * @throws IllegalArgumentException if {@code beanName} is blank, or {@code beanType},
+     *                                  {@code annotationAttributes} or {@code context} is {@code null}
      */
     ConfigurationPropertiesBeanContext(String beanName, ResolvableType beanType, AnnotationAttributes annotationAttributes,
                                        ConfigurableApplicationContext context) throws IllegalArgumentException {
         assertNotBlank(beanName, () -> "The 'beanName' must not be null!");
         assertNotNull(beanType, () -> "The 'beanType' must not be null!");
         assertNotNull(annotationAttributes, () -> "The 'annotationAttributes' must not be null!");
-        assertNotNull(context, () -> "The 'assertNotNull' must not be null!");
+        assertNotNull(context, () -> "The 'context' must not be null!");
         this.beanName = beanName;
         this.beanType = beanType;
         this.bindConstructor = getBindConstructor(beanType);

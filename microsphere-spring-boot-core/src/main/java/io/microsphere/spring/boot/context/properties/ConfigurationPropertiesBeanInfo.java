@@ -30,6 +30,7 @@ import static io.microsphere.util.ArrayUtils.arrayToString;
 import static io.microsphere.util.Assert.assertNotNull;
 import static java.util.Objects.hash;
 import static org.springframework.util.StringUtils.hasText;
+import static org.springframework.util.StringUtils.hasText;
 
 /**
  * The information class for introspecting the bean annotated {@link ConfigurationProperties @ConfigurationProperties}.
@@ -115,7 +116,7 @@ public class ConfigurationPropertiesBeanInfo {
      * @param beanClass  the bean class
      * @param annotation the annotation
      * @param prefix     the prefix of property name
-     * @throws IllegalArgumentException if any argument is <code>null</code>
+     * @throws IllegalArgumentException if any argument is {@code null}
      */
     public ConfigurationPropertiesBeanInfo(Class<?> beanClass, ConfigurationProperties annotation, String prefix) throws IllegalArgumentException {
         assertNotNull(beanClass, () -> "The 'beanClass' must not be null !");
